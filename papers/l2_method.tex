@@ -1,0 +1,2940 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\urlstyle{same}
+\emergencystretch=3em
+\numberwithin{equation}{section}
+\newcommand{\Om}{\Omega}
+\newcommand{\dbar}{\bar\partial}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title[DF index one and global regularity]{Diederich--Forn{\ae}ss Index One and Global Regularity
+of the $\bar\partial$-Neumann Operator:\\
+A Weighted $L^2$ Formulation}
+
+\author{Ke-kuk Chow}
+\address{School of Mathematical Sciences, University of Chinese Academy of Sciences}
+\address{Academy of Mathematics and Systems Science, Chinese Academy of Sciences}
+\email{kekukchow@amss.ac.cn}
+
+\author{Bo Xiao}
+\address{School of Mathematical Sciences, University of Chinese Academy of Sciences}
+\email{xb1994@amss.ac.cn}
+
+\date{9 December 2026}
+\subjclass[2020]{32W05}
+\keywords{Diederich--Forn{\ae}ss index, $\bar\partial$-Neumann problem,
+global regularity, weighted $L^2$ estimates, Hilbert complexes}
+\hypersetup{
+  pdftitle={Diederich-Fornæss Index One and Global Regularity of the dbar-Neumann Operator: Weighted L2 Formulation},
+  pdfauthor={Ke-kuk Chow and Bo Xiao},
+  pdfsubject={Weighted L2 minimal solutions, weak correction, and comparison with holomorphic extension},
+  pdfkeywords={Diederich-Fornæss index, dbar-Neumann problem, global regularity, Hilbert complexes}
+}
+
+\begin{document}
+
+\begin{abstract}
+We give a weighted $L^2$ formulation of an analytic argument for
+all-order regularity of the unweighted $\bar\partial$-Neumann
+operator on smooth bounded pseudoconvex domains of
+Diederich--Forn{\ae}ss index one. H\"ormander duality constructs the
+minimal reference solutions with an inverse-curvature estimate on
+closed data. The adjoints of these solutions turn a reciprocal weak
+commutator estimate into a bounded factorization on the actual
+transported domains. A kernel-compression homotopy then controls
+the original unweighted inverse and its first differential actions.
+The geometric weight construction, two-scale transverse resolvents,
+and weak recovery of ordinary Sobolev derivatives are proved in
+detail. The conclusion concerns every positive form degree and
+every nonnegative real Sobolev order for one fixed unweighted
+operator. An independent comparison states the Ohsawa--Takegoshi
+slice extension estimate and proves an elementary product model;
+holomorphic extension is not used as a substitute for the
+Neumann boundary or reciprocal commutator estimates.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+The Diederich--Forn{\ae}ss index measures admissible exponents in
+plurisubharmonic powers of negative smooth defining functions. This manuscript studies the implication from index one to
+all-order Sobolev regularity for the unweighted $\bar\partial$-Neumann
+operator. This formulation constructs the reference solutions by
+H\"ormander duality and interprets the small commutator through
+weak $L^2$ corrections. It keeps the original differential and its
+Hilbert adjoint throughout: auxiliary weights and transverse regularizations
+are used to estimate one fixed unweighted inverse.
+
+\subsection{Definitions and statement}
+
+Let $n\ge1$ be an integer and let $\Om$ be a bounded domain with smooth
+boundary in $\mathbb C^n$.
+
+\begin{definition}[Defining functions, index one, and pseudoconvexity]\label{def:index}
+A smooth defining function is negative on $\Om$, vanishes on the
+boundary, and has nonvanishing real gradient there. An exponent
+$0<\eta<1$ is admissible if there is a smooth defining function
+$r_\eta$ for which $-(-r_\eta)^\eta$ is plurisubharmonic on an
+interior collar of the boundary. Requiring strict plurisubharmonicity
+or requiring this property on all of $\Om$ gives hypotheses
+at least as strong as the ones used here. Index one means that
+admissible exponents have supremum one. Pseudoconvexity here means that
+the complex Hessian of a defining function is nonnegative on the
+complex tangent space at each boundary point.
+This condition is independent of the chosen defining function: if
+$\widetilde r=a r$ near the boundary with $a>0$, the product rule
+gives $H_{\widetilde r}|_{\ker\partial r}=aH_r$ at the boundary.
+It therefore applies in particular to signed distance.
+
+\end{definition}
+
+All forms have type $(0,q)$. Sobolev norms are the ordinary isotropic
+coefficient norms, based on Lebesgue measure. The unweighted
+$\bar\partial$-Neumann operator $N_q$ is the inverse at positive
+degree of the nonnegative self-adjoint operator
+$\Box_q=d_{q-1}d_{q-1}^*+d_q^*d_q$ with its Hilbert complex
+boundary conditions. Equivalently it is the solution operator of the
+unweighted energy form on
+$\operatorname{Dom}d_q\cap\operatorname{Dom}d_{q-1}^*$.
+Existence used in this definition also follows from the
+positive-degree basic estimate for a strictly plurisubharmonic
+weight and equivalence of fixed weighted $L^2$ norms, as explained
+in Sections~\ref{sec:graph} and~\ref{sec:transport}.
+
+\begin{theorem}\label{main}
+If $\Om$ is pseudoconvex and has index one, then for every
+$1\le q\le n$ and every real $s\ge0$ the operator $N_q$ is bounded
+on $H^s_{(0,q)}(\Om)$. Explicitly, there is a finite constant
+$C_{\Omega,q,s}$ such that
+\[
+ \|N_qf\|_{H^s(\Omega)}
+    \le C_{\Omega,q,s}\|f\|_{H^s(\Omega)}
+ \qquad(f\in H^s_{(0,q)}(\Omega)).
+\]
+In particular $N_q$ maps $C^\infty_{(0,q)}(\overline\Omega)$ into
+itself. No constant-rank hypothesis is imposed on the boundary
+Levi form.
+\end{theorem}
+
+\subsection{Relationship to earlier work}
+
+Diederich and Forn{\ae}ss\cite{DF1977} introduced the defining-function
+exhaustion construction. Liu\cite[Theorem 2.9]{Liu2019} identified
+the corresponding boundary-index condition, and
+Yum\cite[Theorem 1.1]{Yum2021} gave a formulation through the
+D'Angelo one-form. Our normalization is computed in
+Section~\ref{sec:weight}. The compactness argument on unit Levi-null
+vectors, and extension to all tangential directions by adding a large
+Levi-form term, already occur in Liu--Straube\cite[Section~3, (8)--(13)]{LiuStraube}.
+Those arguments do not require constant Levi rank.
+
+Self-bounded-gradient techniques have an antecedent in
+McNeal\cite{McNeal2002}; their use with normalized transverse
+commutators in this regularity problem is developed in
+Harrington\cite{Harrington2011}. In particular, his Lemma~3.2 and
+Proposition~3.4 estimate unweighted minimal solutions and projections
+in weighted norms by duality and a controlled correction. His
+regularity criteria also impose quantitative conditions on the
+normalized commutator family. Straube\cite[Theorem 1]{Straube2008}
+uses integrated small contractions with uniformly bounded boundary
+gradients of the defining functions. We do not infer those additional
+uniform hypotheses from index one or invoke either criterion after
+discarding them.
+
+Liu--Straube\cite[Theorem 1]{LiuStraube} prove exact regularity for
+degrees $q\ge q_0$ when $q_0$-sums of boundary Levi eigenvalues are
+uniformly comparable. Their Corollary~1 covers $N_{n-1}$ in every
+dimension $n\ge2$, and Corollary~2 covers $N_1$ in dimension two.
+These are already established cases of the conclusion considered
+here. Their integrated D'Angelo-form estimate, Proposition~1, uses
+the comparability assumption. The proof below therefore establishes
+its own reciprocal weak estimate before applying the transport
+argument; the cited theorem is not used outside its hypotheses.
+
+The characteristic commutator formulas have direct antecedents in
+Harrington--Liu\cite[Lemmas 3.1--3.2]{HarringtonLiu2020} and their
+restatement in Liu--Straube\cite[Lemmas 3--4]{LiuStraube}.
+Weighted solvability and the basic identity belong to the classical
+Morrey--Kohn--H\"ormander theory\cite{Hormander1965,HormanderBook,FK1972}.
+Graph approximation is part of the Friedrichs framework
+\cite{Friedrichs1944}; standard density and derivative-recovery
+methods are treated in Straube\cite{Straube2010}. We give the
+domain arguments needed for the particular regularization used here.
+
+The reconstruction of the unweighted canonical solution by kernel
+projection, and the factorization of $N_q$ through canonical
+solutions, are explicitly recorded by
+\c{C}elik--Straube\cite[Section~2, (13)--(19)]{CelikStraube2009}.
+These formulas are background, not new identities of this manuscript.
+They are used within the closed Hilbert-complex framework
+\cite{BruningLesch1992}. The reciprocal resolvents, compression
+homotopy, and actual-domain transport are proved in the form needed
+below; no historical priority claim is made for their combination.
+
+
+Ohsawa--Takegoshi extension~\cite{OT1987} concerns holomorphic
+data on a complex hypersurface. Appendix~\ref{sec:ot-scope}
+states the hyperplane estimate with the nonsharp constant from
+Berndtsson\cite{Berndtsson1996}, and checks its scope in a
+product model. The weighted solution estimate used in the main
+argument is proved directly in Section~\ref{sec:hormander-duality}.
+
+\subsection{Structure of the argument}
+
+The argument places two reciprocal transverse regularizations of the
+unweighted Dolbeault complex in one fixed weighted Hilbert space.
+The curvature of the auxiliary weight controls the contraction
+appearing in their weak commutators. A homotopy shows that both
+transported kernels are graphs over the reference closed space.
+After applying a bounded reference $L^2$ solution operator, each
+transported differential becomes a small bounded perturbation of a
+fixed complement projection. This gives uniform inverses for a
+mixed Hilbert-complex Laplacian and uniform bounds for its first
+differential actions. These operators are exact similarities of the
+unweighted Neumann inverse and its differential actions. Removing
+the regularizer gives characteristic estimates; a recovery estimate
+on the full exterior algebra then gives the ordinary Sobolev bounds.
+Only fixed weighted $L^2$ solution operators are required. The
+geometric part uses positivity on the kernel of the boundary Levi
+form pointwise and does not require a subbundle of constant rank.
+
+Section~\ref{sec:graph} establishes the graph core, the basic estimate,
+and the equality of the variational and product-domain realizations.
+Section~\ref{sec:weight} constructs the weight. Section~\ref{sec:flow}
+constructs the transverse flow and proves the reciprocal weak commutator
+estimate. Section~\ref{sec:transport} gives the Hilbert-complex transport
+argument. Section~\ref{sec:sobolev} removes the regularizer, recovers weak
+Sobolev derivatives, and interpolates. Section~\ref{sec:completion} completes the proof of Theorem~\ref{main}.
+Appendix~\ref{sec:norm-comparison} identifies the intrinsic fractional
+Sobolev norms used in the statement. Appendix~\ref{app:formalization}
+records the scope of the related formalization.
+Appendix~\ref{sec:ot-scope} is the independent holomorphic-extension comparison.
+
+\section{Graph domains and the basic estimate}\label{sec:graph}
+
+The standard analytic context is the classical theory in~\cite{HormanderBook,FK1972,Straube2010}; graph smoothing is related to~\cite{Friedrichs1944}. Boundary adjoint-domain preservation is proved separately below.
+
+We work in the standard Euclidean metric, taking the coordinate forms
+$d\bar z_j$ to be orthonormal. Put $d=\bar\partial$, and let
+$\delta_\phi$ be its adjoint for $(u,v)_\phi=\int_\Omega
+\langle u,v\rangle e^{-\phi}$. In every degree $d$ has its maximal
+distributional domain. Put
+\[
+ Q_\phi(u)=\|du\|_\phi^2+\|\delta_\phi u\|_\phi^2 .
+\]
+All weights used below are real and smooth on the compact closure.
+Their norms are equivalent to the Euclidean norm. Equivalence constants
+for different weights will never be used to estimate a term that must
+be small independently of the weight.
+
+For a $(0,k)$-form $u$ and an increasing multi-index $K$ of length
+$k-1$, let $u_{jK}$ denote its alternating coefficient, zero when an
+index repeats. With this convention a smooth form is in the adjoint
+domain precisely when $\sum_j r_{z_j}u_{jK}=0$ on $\partial\Omega$
+for every $K$. We use $r<0$ in $\Omega$. Write $H_f$ for the complex
+Hessian of a real function $f$. For smooth admissible forms, integration
+by parts gives
+\begin{align}
+ Q_\phi(u)&=\sum_{|I|=k,j}\|\partial_{\bar z_j}u_I\|_\phi^2
+ +\int_\Omega\sum_{K,i,j}\phi_{i\bar j}u_{iK}\overline{u_{jK}}\,
+            e^{-\phi}\,dV \notag\\
+ &\quad+\int_{\partial\Omega}\sum_{K,i,j}
+ r_{i\bar j}u_{iK}\overline{u_{jK}}\,
+       e^{-\phi}\,\frac{dS}{|\nabla r|}.                 \label{basic-id}
+\end{align}
+Here and below the boundary integral involving $K$ is absent at degree
+zero. For the calculation, exterior multiplication by $d\bar z_j$ and
+its adjoint $\iota_j$ obey $\iota_i\varepsilon_j+
+\varepsilon_j\iota_i=\delta_{ij}$. Expansion of $\|du\|^2$ leaves the
+first sum in \eqref{basic-id} minus
+$\sum_{K,i,j}(\partial_{\bar z_j}u_{iK},
+\partial_{\bar z_i}u_{jK})_\phi$. Combine this with the expansion of
+$\|\delta_\phi u\|^2$ using the scalar adjoints
+$-\partial_{z_i}+\phi_i$. Commuting a barred derivative with this adjoint
+gives $\phi_{i\bar j}$. The first boundary term, containing
+$\sum_i r_i u_{iK}$, vanishes. In the second, differentiate that
+zero normal component along the tangential vector with coefficients
+$u_{jK}$ to replace the derivative of $u$ by the derivative of $r_i$.
+This yields the last sum with the sign displayed. The boundary
+integrand is nonnegative by pseudoconvexity.
+
+\subsection{Tangential regularization and the joint graph core}\label{sec:graph-core}
+
+\begin{lemma}[Joint graph core]\label{lem:joint-core}
+For a fixed real smooth weight $\phi$, smooth forms on $\overline\Omega$
+satisfying the adjoint boundary condition form a core for
+$\operatorname{Dom}d\cap\operatorname{Dom}\delta_\phi$ in the norm
+$\|u\|_\phi+\|du\|_\phi+\|\delta_\phi u\|_\phi$.
+The assertion holds in each degree and on the direct sum of all degrees.
+\end{lemma}
+
+\begin{proof}
+We first justify the domain statements without using joint graph
+approximation.  All the arguments below apply to the direct sum of
+all form degrees, and also to each individual degree.  A scalar smooth
+cutoff preserves both the maximal domain of $d$ and the domain of its
+weighted adjoint $\delta_\phi$: this follows directly from the product
+rule, tested against arbitrary elements of $\operatorname{Dom}d$ in
+the adjoint case.  We may therefore work with a form supported in a
+single boundary chart, away from the artificial sides of that chart.
+
+Independently, smooth forms on the closure are a graph core for the
+maximal domain of $d$ alone.  In a Cartesian graph chart, localize
+first, evaluate the coefficients at a small translate along a fixed
+inward-pointing vector, and convolve at a smaller scale.  The
+translated coefficients are defined in a neighborhood of the boundary
+portion.  Cartesian $d$ commutes with translation and convolution.
+Strong continuity of these operations in $L^2$, applied to the form
+and its distributional $d$, proves the assertion.  This independent
+argument also justifies the usual smooth adjoint-domain
+characterization by the zero normal component.  The proof below of
+preservation of the adjoint domain does not use even this core.
+
+Here is also a direct verification of the converse boundary implication
+against the entire maximal source domain. If a smooth form $u$ has zero
+normal contraction, let $a_\epsilon=\theta(-r/\epsilon)$, where $\theta$
+vanishes for arguments at most one and equals one for arguments at least
+two; extend $a_\epsilon$ as one farther inside. Each $a_\epsilon u$ is
+supported away from the physical boundary, so the distributional definition
+of the maximal differential gives its actual adjoint identity on every
+source vector. Its formal codifferential is
+\[
+ \delta_\phi^{\mathrm f}(a_\epsilon u)
+ =a_\epsilon\delta_\phi^{\mathrm f}u
+   -a_\epsilon'(r)\varepsilon(\bar\partial r)^*u.
+\]
+Smoothness and the zero boundary value make the last contraction $O(|r|)$.
+The derivative of $a_\epsilon$ is $O(\epsilon^{-1})$ on a strip of volume
+$O(\epsilon)$, hence the error tends to zero in $L^2$ at rate
+$O(\epsilon^{1/2})$. Closedness of the actual adjoint proves that $u$ is
+in its domain with the stated codifferential. This cutoff is used solely
+for adjoint membership; its outgoing differential need not converge.
+
+Use signed-distance coordinates $(y,r)$, $r<0$, and an orthonormal
+exterior frame generated by a unitary coframe whose last member is
+$\bar\partial r/|\bar\partial r|$.  Write the weighted volume density
+in these coordinates as $\mu(y,r)\,dy\,dr$, and multiply every
+coefficient array, in every degree, by the same scalar $\mu^{1/2}$.
+This is a unitary identification with flat $L^2(dy\,dr)$.  We use hats
+for the transformed operators.  Because $r$ is signed distance,
+$c=|\bar\partial r|$ is constant, and their differential expressions
+have the form
+\[
+ \widehat d=c\varepsilon_n\partial_r+
+       \sum_j B_j(y,r)\partial_{y_j}+B_0(y,r),
+ \qquad
+ \widehat\delta_\phi=-c\iota_n\partial_r+
+       \sum_j E_j(y,r)\partial_{y_j}+E_0(y,r).
+\]
+Here $\varepsilon_n$ and $\iota_n$ are the constant exterior
+multiplication and contraction matrices.  Derivatives of the moving frame and of $\mu^{1/2}$ contribute
+only smooth terms of order zero.  In particular,
+\begin{equation}
+ \widehat D_\phi=\widehat d+\widehat\delta_\phi
+   =C_\nu\partial_r+\sum_j C_j(y,r)\partial_{y_j}+C_0(y,r),
+ \qquad C_\nu=c(\varepsilon_n-\iota_n),
+ \qquad C_\nu^2=-c^2 I.                                  \label{eq:normal-dirac-decomposition}
+\end{equation}
+
+Let $J_\epsilon$ be convolution in $y$ with a real even compactly
+supported approximate identity, acting by the same scalar kernel in
+every degree and leaving $r$ fixed.  Localized operators can be taken
+as $\chi J_\epsilon\chi$ with $\chi$ real, supported in the chart,
+and equal to one on a fixed neighborhood of the localized form's
+support.  They are self-adjoint in flat $L^2$.  For sufficiently small
+$\epsilon$ they agree with ordinary tangential convolution on the
+localized form and its differential images.  We suppress these
+auxiliary cutoffs below.
+
+To interpret this construction on the original global domains, denote
+the coordinate, frame and density identification in degree $q$ by $U_q$
+and set
+\[
+ S_{\epsilon,q}=U_q^{-1}\chi J_\epsilon\chi U_q.
+\]
+The input is restricted to the chart, and the output is extended by zero
+outside that chart. The support of $\chi$ stays away from the artificial
+sides and inner end of the chart. Thus no interface distribution occurs
+there. This is a bounded self-adjoint operator on the original weighted
+$L^2$ space. The kernel calculation below, together with the zeroth-order
+product-rule terms from $\chi$, proves that
+\[
+ d_q S_{\epsilon,q}-S_{\epsilon,q+1}d_q
+\]
+extends to a bounded map on all global $L^2$ sections, uniformly in
+$\epsilon$. Its distributional identity holds for every vector of the
+global maximal domain. Consequently the adjoint test used below is
+against an arbitrary element of that global domain, not against a
+local realization with additional conditions on an artificial boundary.
+After the unitary identifications the same calculation is written with
+hats and $J_\epsilon$. Convergence of the cutoff commutators to zero is
+asserted only on the localized inputs supported where $\chi=1$; on all
+inputs their limit need not vanish.
+
+If
+\[
+ P=M\partial_r+\sum_j M_j(y,r)\partial_{y_j}+M_0(y,r)
+\]
+has constant normal matrix $M$, then $[P,J_\epsilon]$ is bounded on
+$H^s$ uniformly in $\epsilon$, for every nonnegative integer $s$.
+In particular, it is bounded on $L^2$ without any derivative of its
+input.  To verify the latter assertion for one tangential term, the
+commutator has kernel expression
+\begin{align*}
+ [M_j\partial_{y_j},J_\epsilon]v(y,r)
+ &=\int \partial_j\rho_\epsilon(y-z)
+       \bigl(M_j(y,r)-M_j(z,r)\bigr)v(z,r)\,dz\\
+ &\quad+\int\rho_\epsilon(y-z)
+       (\partial_jM_j)(z,r)v(z,r)\,dz.
+\end{align*}
+The difference in the first line is bounded by $C|y-z|$; both
+resulting kernels have uniformly bounded $L^1$ norms.  The normal
+principal term commutes exactly with $J_\epsilon$.  Differentiating
+this formula, including in $r$, proves the $H^s$ assertion by the
+same estimate with differentiated coefficients.  These commutators
+tend strongly to zero on $L^2$: this holds first on smooth inputs
+and then on all inputs by their uniform boundedness.  The auxiliary
+cutoffs cause only bounded zeroth-order commutators; on a form
+supported where $\chi=1$ these also tend to zero.
+
+The maximal-domain product rule now gives
+\begin{equation}
+ J_\epsilon(\operatorname{Dom}\widehat d)
+       \subset\operatorname{Dom}\widehat d,
+ \qquad
+ \widehat dJ_\epsilon v
+      =J_\epsilon\widehat dv+[\widehat d,J_\epsilon]v.
+                                                               \label{eq:smoothing-differential}
+\end{equation}
+This uses only distributional differentiation, not any density
+statement.  If $u\in\operatorname{Dom}\widehat\delta_\phi$,
+we may consequently test its defining adjoint identity against
+$J_\epsilon v$ for an \emph{arbitrary}
+$v\in\operatorname{Dom}\widehat d$.  Self-adjointness of the scalar
+convolution gives
+\begin{align*}
+ (J_\epsilon u,\widehat dv)
+ &= (u,\widehat dJ_\epsilon v-[\widehat d,J_\epsilon]v)\\
+ &= (J_\epsilon\widehat\delta_\phi u
+             -[\widehat d,J_\epsilon]^*u,v).
+\end{align*}
+Therefore
+\begin{equation}
+ J_\epsilon u\in\operatorname{Dom}\widehat\delta_\phi,
+ \qquad
+ \widehat\delta_\phi J_\epsilon u
+   =J_\epsilon\widehat\delta_\phi u
+                         -[\widehat d,J_\epsilon]^*u.     \label{eq:smoothing-adjoint}
+\end{equation}
+The bounded tangential operators in this formula obey
+$-[\widehat d,J_\epsilon]^*=[\widehat\delta_\phi,J_\epsilon]$.
+This can be checked on test functions by tangential integration by
+parts and then extended as an identity of bounded $L^2$ operators;
+there is no normal integration by parts in this commutator.
+Thus the preceding commutator estimate applies to both graph
+components.  For any joint-domain $u$, $J_\epsilon u$ converges to
+$u$ in the joint graph norm.  This proves preservation of the weak
+adjoint condition before a boundary trace is assumed to exist.
+The density factor and the moving frame have both been accounted
+for in the unitary identification above.
+
+Literal componentwise convolution before the density normalization
+also preserves the adjoint domain.  Its adjoint in $L^2(\mu)$ is
+$J_\epsilon^\dagger=\mu^{-1}J_\epsilon\mu$.  This operator
+preserves the maximal $d$ domain by the same commutator argument:
+its additional normal commutator is
+\[
+ [\partial_r,J_\epsilon^\dagger]
+   =J_\epsilon^\dagger M_{\partial_r\log\mu}
+        -M_{\partial_r\log\mu}J_\epsilon^\dagger,
+\]
+where $M_f$ denotes multiplication by $f$.  It is bounded on $L^2$
+and puts no normal derivative on the test form.  Testing the adjoint
+identity against $J_\epsilon^\dagger v$ proves the assertion
+exactly as above.  Thus the density normalization is a convenience,
+not an extra hypothesis on the original convolution.
+
+For each fixed $\epsilon$, all tangential first derivatives of
+$J_\epsilon u$ belong to $L^2$.  Equation \eqref{eq:normal-dirac-decomposition}, with
+$\widehat D_\phi J_\epsilon u\in L^2$, then gives
+$\partial_rJ_\epsilon u\in L^2$.  Hence $J_\epsilon u\in H^1$.
+The trace used at this point is justified directly on the flattened
+half-collar. For a smooth scalar function, the fundamental theorem of
+calculus in $r$, followed by integration in $y$ and Cauchy--Schwarz,
+gives
+\[
+ \|v(\,\cdot,0)\|_{L^2(dy)}^2\le C\|v\|_{H^1(dy\,dr)}^2.
+\]
+Inward translation and ordinary convolution give smooth density in
+$H^1$ on this chart, so the estimate defines a continuous trace for all
+$H^1$ coefficients. The surface measure is $j(y,0)\,dy$, where $j$ is
+the coordinate volume Jacobian. The same density normalization already
+used above turns the physical boundary pairing into
+\[
+ (\widehat d\,\widehat v,\widehat u)
+    -(\widehat v,\widehat\delta_\phi^{\mathrm f}\widehat u)
+    =c\int_{r=0}\langle\widehat v,\iota_n\widehat u\rangle\,dy.
+\]
+This follows for smooth arrays by integration by parts, and for $H^1$
+arrays by the just established trace continuity and smooth density.
+Consequently, for an $H^1$ form, Green's formula against smooth test forms shows
+that the adjoint condition is precisely zero boundary trace in the
+normal slots, equivalently $\iota_nJ_\epsilon u|_{r=0}=0$.
+This conclusion uses only the already established adjoint membership.
+
+An $H^1$ coefficient array with this trace condition can be
+approximated in $H^1$ by smooth arrays with the same condition.
+Extend its normal slots oddly across $r=0$ and its other slots
+evenly.  The odd extension is $H^1$ because the corresponding trace
+vanishes; the even extension is $H^1$ without a trace restriction.
+Indeed the only possible interface distribution in the first normal
+derivative of the odd extension is $-2\operatorname{Tr}(v)\delta_{r=0}$,
+which is zero in these slots; even reflection has no value jump.
+Convolve with a product mollifier even in $r$ and localize by scalar
+cutoffs.  The normal slots still vanish at $r=0$.  Transforming back
+gives smooth admissible forms converging in $H^1$, hence in both
+graph norms.  Combining this approximation with \eqref{eq:smoothing-differential}--\eqref{eq:smoothing-adjoint} and a
+partition of unity proves the joint graph-core assertion.  Notice
+that reflection was used only at the $H^1$ level; no higher-order
+reflection compatibility is being assumed.
+\end{proof}
+
+\subsection{Weighted contraction estimates}
+
+If $\phi$ is strictly plurisubharmonic on $\overline\Omega$, \eqref{basic-id} gives a
+coercive graph estimate at every positive degree. More precisely, if
+$H_\phi(U,\bar U)\ge j\,|\gamma(U)|^2$ for a covector $\gamma$
+of type $(1,0)$, then
+\begin{equation}
+ \|\varepsilon(\bar\gamma)^*e^{-\phi/2}u\|^2
+ \le j^{-1}Q_\phi(u).                                      \label{weighted-contraction}
+\end{equation}
+Indeed one may evaluate the matrix inequality successively on the
+coefficient vectors $(u_{iK})_i$. In particular both
+\eqref{weighted-contraction} and the differentiated-coefficient
+bound in \eqref{basic-id} hold on the joint graph domain. On a rough
+joint-domain form this assertion uses the inequality obtained by dropping
+the nonnegative boundary term; it does not assign a classical boundary
+trace to that form. More explicitly, apply the smooth inequality to
+differences of the graph-core approximants. Their barred coefficient
+derivatives converge strongly in $L^2$, and their distributional limit
+is the barred derivative of the original form. The curvature term is a
+bounded zeroth-order quadratic form for a fixed smooth weight. Taking
+limits proves the inequality with these actual weak derivatives.
+
+We also record consequences whose constants may depend arbitrarily on
+a fixed weight. Set $y=e^{-\phi/2}u$. In a boundary collar, all
+horizontal vector fields of type $(0,1)$ applied to the coefficients
+of $y$ have $L^2$ norm bounded by
+$C_\phi(Q_\phi(u)^{1/2}+\|u\|_\phi)$. The normal form component of
+$y$, localized in the collar, has its full $H^1$ norm bounded by
+the same quantity. For smooth $u$ its coefficients vanish on the
+boundary, and each of their Cartesian barred derivatives has the
+displayed bound by the product rule. Extend these scalar coefficients
+by zero. Plancherel on real Euclidean space gives
+$\|\nabla v\|^2=4\sum_j\|\partial_{\bar z_j}v\|^2$ for the zero
+extensions. Density gives the assertion for arbitrary graph forms.
+The same scalar argument with an interior cutoff bounds
+$\|y\|_{H^1(K)}$ on every fixed compact interior set $K$.
+
+
+\subsection{The weighted solution estimate and its dual form}
+\label{sec:hormander-duality}
+
+We spell out the classical H\"ormander duality argument
+\cite{Hormander1965,HormanderBook}. This is the weighted solution
+estimate used in the present version. It concerns a closed differential
+on the full domain, rather than restriction to a complex hypersurface.
+
+For $1\le j\le n$, let $B_{\phi,j}$ be the positive Hermitian
+endomorphism of $(0,j)$-forms determined by
+\[
+ \langle B_{\phi,j}v,v\rangle
+   =\sum_{|K|=j-1,i,k}\phi_{i\bar k}v_{iK}\overline{v_{kK}}.
+\]
+The form convention is the one in \eqref{basic-id}. If
+$H_\phi\ge c_0 I$ on the compact closure, then
+$B_{\phi,j}\ge jc_0 I$, since every alternating coefficient
+occurs exactly $j$ times in the sum. All operator domains and
+orthogonal projections in this subsection use the fixed weighted
+inner product, taken linear in its first argument.
+
+\begin{proposition}[H\"ormander's weighted minimal solution]
+\label{prop:hormander-solution}
+Suppose that $\Omega$ is smoothly bounded and pseudoconvex and that
+$\phi$ is real, smooth on the closure, and strictly plurisubharmonic
+there. For every $g\in L^2_{(0,j)}(\Omega,e^{-\phi})$ satisfying
+$d_jg=0$ distributionally, there is a unique
+$u\in\operatorname{Dom}d_{j-1}\cap(\ker d_{j-1})^{\perp_\phi}$
+such that $d_{j-1}u=g$. It satisfies
+\begin{equation}
+ \|u\|_\phi^2
+ \le \int_\Omega
+       \langle B_{\phi,j}^{-1}g,g\rangle e^{-\phi}\,dV.
+ \label{eq:hormander-inverse-curvature}
+\end{equation}
+The solution is linear in $g$ and is the solution of least weighted
+$L^2$ norm.
+\end{proposition}
+
+\begin{proof}
+Write $P_j$ for orthogonal projection onto the closed space
+$Z_j=\ker d_j$, and put $\delta_{j-1}=d_{j-1}^*$.
+For every $v\in\operatorname{Dom}\delta_{j-1}$ and every
+$a\in\operatorname{Dom}d_{j-1}$, nilpotence gives
+$d_{j-1}a\in Z_j$, and hence
+\[
+ (d_{j-1}a,P_jv)_\phi=(d_{j-1}a,v)_\phi
+                    =(a,\delta_{j-1}v)_\phi.
+\]
+This verifies the actual adjoint-domain assertion
+\[
+ P_jv\in\operatorname{Dom}\delta_{j-1},\qquad
+ \delta_{j-1}P_jv=\delta_{j-1}v.
+\]
+Also $P_jv\in\operatorname{Dom}d_j$ and $d_jP_jv=0$.
+The basic inequality on the joint graph domain therefore gives
+\[
+ \|B_{\phi,j}^{1/2}P_jv\|_\phi^2
+ \le Q_\phi(P_jv)=\|\delta_{j-1}v\|_\phi^2.
+\]
+Since $P_jg=g$, weighted Cauchy--Schwarz yields
+\[
+ |(g,v)_\phi|=|(g,P_jv)_\phi|
+ \le\|B_{\phi,j}^{-1/2}g\|_\phi
+       \|\delta_{j-1}v\|_\phi.
+\]
+Consequently the assignment
+$\delta_{j-1}v\mapsto(g,v)_\phi$ is a well-defined bounded
+conjugate-linear functional on $\operatorname{ran}\delta_{j-1}$.
+Extend it continuously to the closure of that range and apply the
+Riesz representation theorem there. We obtain
+$u\in\overline{\operatorname{ran}\delta_{j-1}}
+=(\ker d_{j-1})^{\perp_\phi}$ with
+$\|u\|_\phi\le\|B_{\phi,j}^{-1/2}g\|_\phi$ and
+\[
+ (u,\delta_{j-1}v)_\phi=(g,v)_\phi
+       \quad(v\in\operatorname{Dom}\delta_{j-1}).
+\]
+The identity is tested on the entire adjoint domain. Since
+$d_{j-1}$ is closed and densely defined, its double adjoint is
+$d_{j-1}$ itself. It follows that $u\in\operatorname{Dom}d_{j-1}$
+and $d_{j-1}u=g$. Two solutions differ by an element of
+$\ker d_{j-1}$. Orthogonality therefore proves uniqueness in the
+stated complement, minimality, and linearity. No Sobolev estimate
+or regularity of an inverse has been used.
+\end{proof}
+
+The connection between the solution estimate and the contraction
+estimate is finite-dimensional duality at each point. In fact,
+\[
+ H_\phi\ge J\bar\beta\otimes\beta
+ \quad\Longrightarrow\quad
+ B_{\phi,j}\ge J\varepsilon(\beta)\varepsilon(\beta)^*
+ \quad\Longrightarrow\quad
+ \|B_{\phi,j}^{-1/2}\varepsilon(\beta)\|\le J^{-1/2}.
+\]
+For the last implication, multiply the middle inequality on both
+sides by $B_{\phi,j}^{-1/2}$ and use
+$\|TT^*\|=\|T\|^2$. Thus, whenever
+$g=\varepsilon(\beta)v$ is distributionally closed, the minimal
+solution satisfies $\|u\|_\phi\le J^{-1/2}\|v\|_\phi$.
+The closedness assumption is essential. For example,
+$\beta=d\bar z_1$ and $v=\bar z_2$ give
+$d(\beta v)=d\bar z_2\wedge d\bar z_1\ne0$ in two complex
+dimensions. Individual terms of a commutator cannot be treated as
+closed right-hand sides without proof. The weak estimate in
+Section~\ref{sec:weak-pairing} handles their sum on its actual
+test domain.
+
+
+\begin{lemma}[A concrete unweighted basic estimate]\label{unweighted-basic}
+Let $\Omega\subset B(0,R)$ be smoothly bounded and pseudoconvex, and put
+$a=[16(1+R^2)]^{-1}$. In every positive degree, on the actual joint domain,
+\[
+ Q_0(u)\ge \frac a4 e^{-1/16}\|u\|_0^2.
+\]
+\end{lemma}
+\begin{proof}
+Set $\phi_0=a|z|^2$. Multiplication by any fixed smooth scalar function
+preserves the maximal and adjoint domains by the product rule tested on
+the full maximal source domain. Consequently the weighted and unweighted
+adjoint domains agree as sets, and
+$\delta_{\phi_0}=\delta_0+\varepsilon(\bar\partial\phi_0)^*$ there.
+The preceding full-domain inequality gives
+$Q_{\phi_0}(u)\ge a\|u\|_{\phi_0}^2$ in positive degree.
+Since the norm of exterior contraction by a covector is at most its
+length and $|\partial\phi_0|\le aR$, one also has
+\[
+ Q_{\phi_0}(u)
+ \le 2\bigl(\|du\|_{\phi_0}^2+\|\delta_0u\|_{\phi_0}^2\bigr)
+       +2a^2R^2\|u\|_{\phi_0}^2.
+\]
+Here $2aR^2\le1/8$, so absorption bounds the parenthesized energy
+below by $a\|u\|_{\phi_0}^2/4$. Finally
+$0\le\phi_0\le1/16$ and therefore
+$Q_0(u)\ge a e^{-1/16}\|u\|_0^2/4$.
+No index-one hypothesis or higher-order regularity enters this lemma.
+\end{proof}
+
+\subsection{The variational realization and its product domain}\label{sec:product-domain}
+
+For use below, the variational description of the original Neumann
+operator can be identified with the natural product-domain description
+without any regularity assumption. Work on the unweighted direct sum of
+all degrees, write $\delta=d^*$, and set
+$V=\operatorname{Dom}d\cap\operatorname{Dom}\delta$.
+Define the form operator $L_Q$ by
+\[
+ u\in\operatorname{Dom}L_Q\quad\Longleftrightarrow\quad
+ u\in V,\quad Q(u,v)=(f,v)_0\ \text{for all }v\in V
+ \ \text{for some }f\in L^2,
+\]
+with $L_Qu=f$. The value of $f$ is unique because compact smooth
+interior forms belong to $V$ and are dense in $L^2$.
+
+Put $Z=\ker d$, let $P$ be its orthogonal projection, and put $F=I-P$.
+For $y\in\operatorname{Dom}\delta$ and every
+$x\in\operatorname{Dom}d$, nilpotence gives $dx\in Z$ and hence
+\[
+ (dx,Py)_0=(dx,y)_0=(x,\delta y)_0.
+\]
+Thus $Py\in V$, $dPy=0$, and $\delta Py=\delta y$.
+Moreover every $Fh$ lies in $\ker\delta$, because
+$Fh\perp Z\supset\operatorname{ran}d$. Consequently, for every
+$x\in\operatorname{Dom}d$,
+$Fx\in V$, $dFx=dx$, and $\delta Fx=0$.
+
+Suppose $L_Qu=f$. Test the form equation against $Py$ for arbitrary
+$y\in\operatorname{Dom}\delta$:
+\[
+ (\delta u,\delta y)_0=Q(u,Py)=(Pf,y)_0.
+\]
+For compact smooth interior $y$, this says distributionally that
+$d(\delta u)=Pf$. Maximality of the original differential gives
+$\delta u\in\operatorname{Dom}d$ and $d\delta u=Pf$.
+Testing instead against $Fx$, for arbitrary $x\in\operatorname{Dom}d$,
+gives
+\[
+ (du,dx)_0=Q(u,Fx)=(Ff,x)_0.
+\]
+This is the actual adjoint identity against the entire maximal source
+domain. Hence $du\in\operatorname{Dom}\delta$ and $\delta du=Ff$.
+Conversely, those two product-domain memberships and the actual adjoint
+identities give $Q(u,v)=((d\delta+\delta d)u,v)_0$ for every $v\in V$.
+We have proved the exact equality
+\[
+ \boxed{\begin{aligned}
+ \operatorname{Dom}L_Q
+ &=\{u\in\operatorname{Dom}d\cap\operatorname{Dom}\delta:
+       \delta u\in\operatorname{Dom}d,\ du\in\operatorname{Dom}\delta\},\\
+ L_Q&=d\delta+\delta d.
+ \end{aligned}}
+\]
+Every test above is allowed to have mixed degree. The projection preserves
+degree because different input degrees have orthogonal differential output
+degrees. The same proof therefore holds degree by degree. Exactness,
+inverse existence, and Sobolev regularity are not used in this identification.
+
+
+\section{From index one to a global weight}\label{sec:weight}
+
+The boundary-index calculation is related to~\cite{Liu2019,Yum2021}, and the
+use of weights with transverse commutators has the antecedent
+\cite{Harrington2011}. The compact null-to-all-directions argument
+parallels~\cite[Section~3, (8)--(13)]{LiuStraube}. We compute the
+normalization and the constants required below.
+
+\subsection{Defining multipliers and dependence of constants}\label{sec:multipliers}
+
+Let $r$ be signed distance in a collar. For each admissible exponent
+write $r_\eta=e^{-h}r$ there with $h$ real and smooth. Indeed in
+normal coordinates $r_\eta(x,r)/r$ extends as the integral from
+zero to one of the signed-distance coordinate derivative (pointing outward) of $r_\eta$ at
+$(x,ur)$, with positive value on the boundary. The collar may be
+shrunk for each exponent individually. To make the multiplier global, take
+a smooth real cutoff $\zeta$ in the two-sided signed-distance coordinate,
+equal to one near zero and supported strictly inside that tubular interval.
+The function $\zeta(r)h$ on the tube, extended as zero off the tube, is
+ambient smooth: it vanishes on an open neighborhood of both artificial
+tube edges. We continue to write $h$ for this extension and take all later
+geometric collars within its plateau. Signed distance itself is never
+assumed smooth in the deep interior. All fixed smooth coefficient bounds
+of the extended multiplier are finite, although they may depend on the
+chosen exponent and collar.
+
+\subsection{Boundary curvature on Levi-null directions}
+
+Write \(H_v(X,\overline Y)=\sum_{j,k}v_{z_j\bar z_k}X_j\overline{Y_k}\).
+Let \(r\) be signed Euclidean distance, negative on \(\Om\), in a
+tubular neighborhood of \(b\Om\). Let \(N\) be the complex normal
+orthogonal to the level sets and normalized by \(Nr=1\). Denote the
+complex tangent space by \(T_p=\ker\partial r(p)\) and the kernel of
+the boundary Levi form on \(T_p\) by \(E_p\). For a real smooth \(h\),
+write
+\[
+ b_h(L)=Lh-H_r(L,\overline N),\qquad L\in T_p .
+\]
+Thus \(b_h\) denotes the complex-linear covector called
+\(\overline\beta\) on complex tangents. On every collar level set put
+\(\Pi X=X-(Xr)N\), and extend the covector explicitly by
+\[
+ b_h(X)=\partial h(\Pi X)-H_r(\Pi X,\overline N).
+\]
+This is the smooth extension of the tangential formula on each level set
+with \(b_h(N)=0\). The curvature estimate and the later commutator
+calculation use this same extension.
+
+\begin{lemma}[Boundary Levi-null estimate]\label{lem:boundary-null}
+Suppose that \(-(-e^{-h}r)^\eta\) is plurisubharmonic in an inner
+collar, with \(0<\eta<1\). There is a constant \(B\) determined by
+\(r\) such that at every boundary point
+\[
+ H_h(L,\overline L)\ \ge\
+ \frac{\eta}{1-\eta}|b_h(L)|^2-B|L|^2,\qquad L\in E_p .
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(t=-r\). Dividing the Hessian of the given function by
+\(\eta(t e^{-h})^\eta\) gives the nonnegative Hermitian form
+\[
+ H_h+\frac{H_r}{t}+\frac{\partial r\otimes\overline{\partial r}}{t^2}
+ -\eta\bigl(\partial h+t^{-1}\partial r\bigr)
+        \otimes\overline{\bigl(\partial h+t^{-1}\partial r\bigr)} .
+\]
+Fix \(p\) and extend \(L\in E_p\) as a constant ambient vector along
+the inward real normal ray. Since the gradient of signed distance is
+constant on this ray, \(Lr=0\) along it. Apply the two-by-two
+positivity test to the displayed form on the vectors \(L,tN\).
+The normal entry tends to \(1-\eta\) and the mixed entry tends to
+\(m-\eta Lh\), where \(m=H_r(L,\overline N)(p)\).
+The term \(H_r(L,\overline L)/t\) in the tangential entry has a
+limit \(d\) with \(|d|\le B|L|^2\), by smoothness and its vanishing
+at \(p\) before division by \(t\). All derivatives of \(h\) in the
+following inequality are taken at \(p\). The limiting Schur inequality
+and completion of the square give
+\[
+ H_h(L,\overline L)+d
+ \ \ge\ \eta|Lh|^2+\frac{|m-\eta Lh|^2}{1-\eta}
+ \ =\ |m|^2+\frac{\eta}{1-\eta}|Lh-m|^2 .
+\]
+There is also a direct uniform formula for this error. Put
+$S=D^2r(p)$, let $\nu=\nabla r(p)$, and write
+$L=(v-iJv)/2$, with $v,Jv$ real tangents and $|v|=|L|$ in the
+coefficient metric. Differentiating the normal map
+$F_t(p)=p-t\nu(p)$ and the identity $\nabla r(F_t(p))=\nu(p)$ gives
+\[
+ D^2r(F_t(p))=S(I-tS)^{-1}.
+\]
+The normal line has eigenvalue zero for both Hessians, so this identity
+also holds on the full real ambient space. Since the Levi value at $t=0$
+vanishes, differentiation at zero yields
+\[
+ d=\frac14\bigl(|Sv|^2+|SJv|^2\bigr)
+ \le\frac12\|S\|^2|L|^2.
+\]
+Thus one may take $B=\tfrac12\sup_{b\Omega}\|D^2r\|^2$. The error
+is independent of the defining multiplier. In particular its subtraction
+in the lemma cannot be replaced by an assertion that $H_h$ is nonnegative
+on the Levi kernel.
+\end{proof}
+
+\subsection{Construction of the global weight}
+
+\begin{proposition}[Global weight with a prescribed contraction bound]\label{prop:weight}
+Suppose that the smooth bounded pseudoconvex domain \(\Om\) has
+Diederich--Forn{\ae}ss index one. For any \(M,J>0\), there exist an
+admissible exponent \(\eta\), a corresponding \(h\) as above, and a
+real \(\phi\in C^\infty(\overline\Om)\) with
+\[
+ H_\phi-M\partial\phi\otimes\overline{\partial\phi}>0
+ \quad\text{on }\overline\Om .
+\]
+In a collar of \(b\Om\) one can additionally require
+\[
+ H_\phi-M\partial\phi\otimes\overline{\partial\phi}
+     >J b_h\otimes\overline{b_h}.
+\]
+The collar width and the bounds on derivatives of the weight may
+depend on the chosen defining function.
+\end{proposition}
+
+\begin{proof}
+Choose \(K>B+1\) and put \(g=c(h+K|z|^2)\). On the unit boundary
+tangents the covector \(L\mapsto H_r(L,\overline N)+K L|z|^2\)
+has a bound \(D\) independent of \(\eta,h\). On \(E_p\), Lemma~\ref{lem:boundary-null}
+and \(|x+y|^2\le 2|x|^2+2|y|^2\) yield
+\begin{align*}
+ H_g(L,\overline L)-M|Lg|^2
+ &\ge \left(c\frac{\eta}{1-\eta}-2Mc^2\right)|b_h(L)|^2\\
+ &\hspace{6mm}+c(K-B-2McD^2)|L|^2 .
+\end{align*}
+Choose \(c>0\) so small that the second coefficient is positive,
+then choose an admissible \(\eta\) so close to one that the first
+coefficient exceeds \(J\). These choices precede the selection of
+the particular \(h\) associated to that exponent.
+
+Set \(\Psi_0=-e^{-Mg}\), \(w=M e^{-Mg}\), and
+\[
+ S=H_{\Psi_0}-wJ b_h\otimes\overline{b_h}.
+\]
+The identity \(H_{\Psi_0}=w(H_g-M\partial g\otimes
+\overline{\partial g})\) shows that \(S\) is strictly positive on
+unit vectors in the boundary Levi kernel, with a uniform margin for
+this fixed \(h\). There are constants \(A\ge1\) and \(\epsilon>0\)
+such that \(S+A H_r\ge 3\epsilon I\) on all complex boundary
+tangents. Indeed, the unit tangent bundle over \(b\Om\) is compact
+and the Levi form is nonnegative there. If no large \(A\) worked,
+a sequence of unit tangents with \(A\to\infty\) on which the lower
+bound failed would have a limit with zero Levi form and with \(S\)
+below its strict lower bound on the kernel. When the unit kernel is
+empty, the Levi form itself has a positive minimum on the unit
+tangents. Empty tangent spaces require no estimate.
+
+Shrink the initial collar to \(0\le t\le d_0\). For all unit level
+tangents there, continuity gives \(S+AH_r\ge2\epsilon I\).
+Bounded derivatives of \(r\), parallel identification along real
+normals and boundary pseudoconvexity give
+\[
+ H_r|_{\ker\partial r}\ge -D_0t I
+\]
+for a fixed \(D_0\). For \(a\ge A\), both the mixed entries of
+\(S+aH_r\) on a unit level tangent and \(N\), and its absolute
+normal entry on \(N\), are bounded by \(D_1a\), uniformly on this
+collar. Here and below constants after the choice of \(h\) may depend
+on its smooth norms and its oscillation.
+
+For \(k,C>0\) put
+\[
+ F(r)=-k^{-1}\log(1-kCr),\qquad
+ a=F'(r)=(C^{-1}+kt)^{-1},\qquad F''(r)=ka^2 .
+\]
+Choose \(k\) large enough that \(D_0/k<\epsilon\) and
+\(k>D_1+2D_1^2/\epsilon+1\). Take
+\(0<d<\min(d_0,1/(2kA))\). For every \(C\ge2A\), one has
+\(a\ge A\) and \(ta\le1/k\) on \(0\le t\le d\).
+Consequently the tangential part of \(S+aH_r\) there dominates
+\((2\epsilon-D_0ta)I\ge\epsilon I\).
+For \(X=V+sN\) with \(Vr=0\), the mixed and normal estimates then give
+\begin{align*}
+ &(S+aH_r+ka^2\partial r\otimes\overline{\partial r})
+        (X,\overline X)\\
+ &\quad\ge
+    \epsilon |V|^2-2D_1a|V||s|+(ka^2-D_1a)|s|^2\\
+ &\quad\ge
+    \tfrac12\epsilon|V|^2+
+      (k-D_1-2D_1^2/\epsilon)a^2|s|^2 .
+\end{align*}
+Thus \(\Psi_c=\Psi_0+F(r)\) is strictly plurisubharmonic throughout
+the entire strip \(0\le t\le d\), uniformly in the sense of this
+lower bound for all \(C\ge2A\). At \(t=0\), where \(F(0)=0\), it
+satisfies \(H_{\Psi_c}>M(-\Psi_c)J b_h\otimes\overline{b_h}\).
+For each fixed \(C\), this last strict inequality continues to a possibly
+smaller collar by compactness and continuity. The final such collar
+is chosen after the increase of \(C\) in the following gluing step.
+
+To extend the weight, choose a strictly plurisubharmonic quadratic
+\(q(z)=|z|^2-D_2\) whose maximum on \(\overline\Om\) lies more than
+two units below the minimum of \(\Psi_0\) on \(b\Om\). Increase \(C\)
+until \(\Psi_c<q-2\) on \(t=d\). This is possible since
+\(F(-d)=-k^{-1}\log(1+kCd)\) tends to minus infinity, while the
+strip estimates persist. The boundary inequality is
+\(\Psi_c>q+2\) at \(t=0\). Glue \(\Psi_c\) and \(q\) on this strip
+by a smooth convex regularized maximum, nondecreasing in each
+argument and equal to the maximum when their difference exceeds one
+in absolute value. Its error can be taken smaller than half the
+minimum of \(-\max(\Psi_c,q)\) on the compact strip, since both
+functions are strictly negative. Such a regularization is obtained
+by convolving the two-variable maximum with an arbitrarily small
+even smooth probability density of compact support. It preserves
+strict plurisubharmonicity since its nonnegative first derivatives
+sum to one. The result agrees with \(q\) near \(t=d\) and with
+\(\Psi_c\) near \(b\Om\). Use \(q\) further inside to obtain a
+smooth strictly negative strictly plurisubharmonic \(\Psi\) on
+\(\overline\Om\).
+
+Finally set \(\phi=-M^{-1}\log(-\Psi)\). Differentiation gives
+\[
+ H_\phi-M\partial\phi\otimes\overline{\partial\phi}
+       =\frac{H_\Psi}{M(-\Psi)} .
+\]
+The global positivity and the prescribed collar bound follow. In
+particular the factor \(e^{-Mg}\) in the tangential boundary estimate
+cancels before comparison with \(J b_h\otimes\overline{b_h}\).
+
+For clarity, all final lower bounds can be taken in one fixed Cartesian
+frame. After the final choice of $C$ and the gluing, put
+\[
+ G=H_\phi-M\partial\phi\otimes\overline{\partial\phi},
+ \quad \mu_G=\min_{\overline\Omega\times\{|v|=1\}}G(v,\bar v)>0.
+\]
+Let $\mu_\Sigma>0$ be the corresponding minimum on
+$b\Omega\times\{|v|=1\}$ for
+$H_{\Psi_c}-M(-\Psi_c)Jb_h\otimes\overline{b_h}$.
+Uniform continuity gives a final collar, contained in the region where
+the gluing equals $\Psi_c$, on which this latter form is at least
+$\mu_\Sigma I/2$. Choose a radial cutoff $0\le\sigma\le1$ supported
+in that collar and equal to one near the boundary, and extend
+$\beta=\sigma\overline{b_h}$ by zero into the deep interior across the artificial collar edge. Then, on the whole closure,
+\[
+ H_\phi\ge M\partial\phi\otimes\overline{\partial\phi}
+       +J\bar\beta\otimes\beta+c_0I,
+ \qquad
+ c_0=\min\!\left(\mu_G,
+ \frac{\mu_\Sigma}{2M\max_{\overline\Omega}(-\Psi)}\right)>0.
+\]
+The minima are taken only after all their data have been fixed. The same
+inequality holds in any unitary adapted frame by change of coordinates;
+derivatives of that frame do not enter a pointwise Hermitian inequality.
+The boundary formula extends to a sufficiently thin exterior collar where
+$1-kCr>0$ and $\Psi_c<0$. Hence $\phi$ is smooth on a neighborhood
+of the closure, not merely a one-sided function.
+\end{proof}
+
+
+\section{Regularization by a real transverse flow}\label{sec:flow}
+
+\subsection{The conormal-preserving flow}
+
+Fix the signed distance $r$ near the boundary. Write
+$N=|\partial r|^{-2}\sum_j r_{\bar j}\partial_{z_j}$,
+$T=i(N-\bar N)$, and
+$\theta=(\partial r-\bar\partial r)/(2i)$. Thus $Nr=1$
+and $\theta(T)=1$. On each nearby level hypersurface let
+$\mathcal H$ be the real subbundle underlying the complex
+tangent bundle. If $h$ is real and smooth, extend $X=e^h T$
+to a global real vector field by cutting it off inside the collar,
+with a cutoff depending only on $r$. Work with its skew-adjoint
+derivation in every degree
+\[
+ A_j=\nabla_X+\tfrac12\operatorname{div}X
+       \quad\hbox{on }(0,j)\hbox{-forms}.
+\]
+Choose a smooth Hermitian connection near the boundary for which
+the unit section $\bar\partial r/|\bar\partial r|$ is parallel,
+and use the induced exterior bundle connections. Here is an explicit construction. Let
+$\nu=\bar\partial r/|\bar\partial r|$, let $P$ be orthogonal
+projection onto its line, and let $\nabla^0$ be the ordinary Cartesian
+connection. For a real vector field $V$, write a section as $f\nu+t$,
+with $t\perp\nu$, and define
+\[
+ \nabla_V(f\nu+t)=(Vf)\nu+(I-P)\nabla^0_Vt.
+\]
+The two summands form orthogonal metric connections; consequently this
+connection is Hermitian and $\nabla\nu=0$. Use its induced exterior
+connections in every degree. Extend it to the interior by taking a smooth
+convex combination with any fixed Hermitian connection away from a smaller
+collar; the difference of Hermitian connections is skew-Hermitian, so this
+extension remains Hermitian. The vector field and all conormal calculations
+are supported where the displayed connection is unchanged. The real flow of $X$ exists for all time on
+the closure and preserves each collar level. Parallel transport
+together with the square root of the volume Jacobian gives the
+unitary group generated by $A_j$. This also specifies its closed
+realization. All unweighted norms in this section are Euclidean.
+
+More explicitly, let $\Phi_t$ be the flow of $X$, let
+$J_t(x)=|\det D\Phi_t(x)|$, and let
+$\mathcal P_{t,x}$ denote unitary parallel transport from the fiber
+at $\Phi_t(x)$ back to the fiber at $x$ along that flow line. Then
+\[
+ (\mathcal U_t f)(x)
+     =J_t(x)^{1/2}\mathcal P_{t,x} f(\Phi_t(x))
+\]
+is a strongly continuous unitary group. The change of variables
+$y=\Phi_t(x)$ proves unitarity, and the flow and transport composition
+laws prove the group law. Strong continuity follows first for smooth
+sections and then for all $L^2$ sections by their density and unitarity.
+For $\lambda>0$ the convergent integrals
+\[
+ \int_0^\infty e^{-\lambda t}\mathcal U_{\pm t}f\,dt
+\]
+are, by group difference quotients, inverses of $\lambda\mp A_j$.
+Differentiating unitarity makes the generator skew-symmetric;
+surjectivity of both of these operators then makes it skew-adjoint.
+Its derivative on smooth sections is precisely
+$\nabla_X+\tfrac12\operatorname{div}X$. Thus every smooth section on
+the closure belongs to every finite power domain of its generator.
+For an element $u$ of the closed generator domain, pairing the group
+difference quotients with compactly supported smooth sections shows
+that
+\[
+ (A_j u,v)_0=-(u,A_j^{\mathrm{diff}}v)_0,
+ \qquad v\in C_c^\infty(\Omega),
+\]
+so the generator equals its skew-symmetric differential expression in
+distributions.
+Iteration gives the same identification for every generator power.
+Conversely, every $H^m$ section belongs to $\operatorname{Dom}A_j^m$:
+smooth approximation in $H^m$, the bound of this differential expression
+from $H^m$ to $L^2$, and closedness of the powers proved below give that
+inclusion. Smooth approximation and integer extension are obtained by the
+explicit chart construction in Section~\ref{sec:interpolation}; they
+make no use of Neumann regularity. These observations identify the
+operator powers used in the resolvent argument with the distributional
+derivatives used later in Sobolev recovery.
+
+\subsection{The characteristic commutator}
+
+The leading transverse coefficient is the familiar one in
+\cite[Lemmas 3.1--3.2]{HarringtonLiu2020}; see also
+\cite[Lemmas 3--4]{LiuStraube}. We verify it for the present
+normal-preserving bundle connection and real normalization.
+
+In the smaller collar where $X=e^hT$, define the tangential
+$(0,1)$-form $\beta$ by
+\[
+ \beta(\bar L)=\bar Lh-H_r(N,\bar L),\qquad \beta(\bar N)=0 .
+\]
+For complex tangential $L$ the coefficient of $X$ in
+$[\bar L,X]$ is exactly $\beta(\bar L)$. Indeed $\theta(\bar L)=0$,
+$\theta(T)=1$, and $d\theta=i\partial\bar\partial r$, whence
+$\theta([\bar L,T])=-H_r(N,\bar L)$. Choose a smooth cutoff, taking values in $[0,1]$, of
+$\beta$ supported where the curvature estimate for it holds and
+equal to one near the boundary. Use the same letter for its extension
+by zero across the inner collar edge into the domain. No zero extension
+across the physical boundary is intended. As a statement about differential operators on the whole
+domain, $C=dA_q-A_{q+1}d$ has the form
+\begin{equation}
+ C=\varepsilon(\beta) A_q+B+C_N A_q+B_0 .                 \label{comm-first}
+\end{equation}
+Here $B$ is a finite sum of horizontal first derivatives with
+smooth bundle coefficients near the boundary and arbitrary smooth
+first derivatives on a compact subset of the interior. $B_0$ has
+order zero. The range of the smooth coefficient $C_N$ is in the
+subbundle of forms containing the normal covector. Choose it to vanish outside a smaller collar in which this normal
+splitting is defined.
+
+To check \eqref{comm-first}, use a unitary frame ending in the
+complex unit normal. In its coefficient arrays $d=\sum_j
+\varepsilon_j\bar L_j+E$ with $E$ of order zero, and $A=X+\Gamma$.
+The commutator includes $\varepsilon_j[\bar L_j,X]$ and
+$(\varepsilon_j\Gamma_q-\Gamma_{q+1}\varepsilon_j)\bar L_j$.
+For the normal index the latter term vanishes exactly by parallel
+transport of the unit conormal. Also $[\bar L_n,X]r=0$, since
+$\bar L_n r$ is constant for the signed distance. Its characteristic
+derivative, if present, is in normal output slots. For the other
+indices the only characteristic coefficient was computed above.
+All scalar zeroth order discrepancies incurred when replacing $X$
+with $A_q$ enter $B_0$. A partition of unity gives the stated
+global formula. In particular all principal derivatives in $C$
+are level-tangential near the boundary. If
+$\mathcal D B=A_{q+1}B-BA_q$, every
+$\mathcal D^k d$ for $k\ge1$ still has order at most one and
+is level-tangential in that collar. The second derivatives
+cancel because $X$ is the same scalar principal field on the two
+bundles, and a commutator of fields tangent to levels is tangent
+to levels. Consequently the coefficient of $A_q$ in these higher
+operators is smooth. Its size may depend on $k$ and $h$.
+
+There is an exact test of the absence of a hidden normal derivative.
+For every smooth scalar function $a(r)$ and smooth form $u$ supported
+in this collar, one has
+\[
+ A(a(r)u)=a(r)Au,
+ \qquad d(a(r)u)=a(r)du+a'(r)\varepsilon(\bar\partial r)u.
+\]
+Because signed distance has constant $|\bar\partial r|$ and the unit
+conormal is parallel,
+\[
+ A'\varepsilon(\bar\partial r)-\varepsilon(\bar\partial r)A
+   =\varepsilon(\nabla_X\bar\partial r)=0.
+\]
+Subtracting the two product rules therefore gives
+\[
+ \boxed{C(a(r)u)=a(r)Cu.}
+\]
+Both generators commute with $a(r)$, so every higher
+$\mathcal D^kd$, $k\ge1$, has this same property. This is an
+operator identity on smooth forms, not only a statement about one
+principal symbol or one frequency.
+
+\subsection{Resolvents and closed powers of the generator}
+
+\begin{lemma}[Elementary resolvent and power-domain facts]\label{resolvent-elementary}
+Let $A$ be skew-adjoint on a Hilbert space, let $R>0$, and let
+$m$ be a positive integer. For $0<t\le1$ put
+\[
+ S_t=(R+tA)^{-1},\qquad T_t=RS_t,\qquad
+ F_t=(R+A)(R+tA)^{-1}.
+\]
+Then $\operatorname{ran}S_t^m=\operatorname{Dom}A^m$,
+both $A^m$ and $(R+A)^m$ are closed, and
+\begin{equation}
+ \|(R+A)^m x\|^2
+   =\sum_{j=0}^m\binom mj R^{2m-2j}\|A^j x\|^2,
+ \qquad x\in\operatorname{Dom}A^m.          \label{power-norm}
+\end{equation}
+For $0<j<m$ one has
+\[
+ \|A^j x\|\le\|x\|^{1-j/m}\|A^m x\|^{j/m}.
+\]
+The maps $F_t$ are boundedly invertible and locally norm-continuous
+for $t>0$. Moreover,
+\begin{equation}
+ u\in\operatorname{Dom}A^m
+ \quad\Longleftrightarrow\quad
+ \sup_{0<t\le1}\|F_t^m u\|<\infty,          \label{power-detection}
+\end{equation}
+and, when these conditions hold,
+\[
+ F_t^m u\longrightarrow R^{-m}(R+A)^m u
+       \quad\hbox{strongly as }t\downarrow0,
+ \qquad
+ \sup_{0<t\le1}\|F_t^m u\|=R^{-m}\|(R+A)^m u\|.
+\]
+Finally, for $\lambda,\mu>0$,
+\begin{equation}
+ \left\|A\bigl[(\lambda-A)^{-1}-(\mu-A)^{-1}\bigr]\right\|
+       \le\frac{|\mu-\lambda|}{\mu+\lambda}. \label{sharp-resolvent}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $c>0$ and $x\in\operatorname{Dom}A$,
+\[
+ \|(c\pm A)x\|^2=c^2\|x\|^2+\|Ax\|^2.
+\]
+Thus $c\pm A$ has closed range, by closedness of $A$, and the
+orthogonal complement of its range is
+$\ker(c\mp A)=\{0\}$. It is therefore onto and has an inverse
+of norm at most $c^{-1}$. In particular $\|S_t\|\le R^{-1}$,
+and $AS_tu=t^{-1}(u-RS_tu)$. On $\operatorname{Dom}A$ this
+identity also gives $AS_tx=S_tAx$. Induction proves that $S_t$
+maps $\operatorname{Dom}A^k$ into $\operatorname{Dom}A^{k+1}$.
+The same induction, using the polynomial in $A$, gives
+\[
+ \operatorname{Dom}(R+tA)^m=\operatorname{Dom}A^m,
+ \qquad ((R+tA)^m)^{-1}=S_t^m.
+\]
+For the domain equality, the highest term is $t^mA^m$; the
+lower powers already have the domains supplied by the preceding
+induction step. This also proves the asserted range equality.
+Since its inverse is everywhere bounded, $(R+tA)^m$ is closed:
+if $x_k\to x$ and $(R+tA)^m x_k\to y$, then
+$x_k=S_t^m(R+tA)^m x_k\to S_t^m y$, so $x=S_t^m y$.
+
+To prove \eqref{power-norm}, apply the first displayed identity to
+$(R+A)^{m-1}x$ and use
+$A(R+A)^{m-1}x=(R+A)^{m-1}Ax$. Induction and Pascal's identity
+give the formula on $\operatorname{Dom}A^m$; no power $A^{2m}$
+is used. Write $a_j=\|A^j x\|$. Skew-adjointness gives
+\[
+ a_j^2=-\operatorname{Re}(A^{j-1}x,A^{j+1}x)
+       \le a_{j-1}a_{j+1}\qquad(1\le j<m).
+\]
+The resulting log-convexity gives $a_j\le a_0^{1-j/m}a_m^{j/m}$.
+If one of the terms vanishes, the same conclusion follows by
+propagating the displayed inequalities, or by a limiting argument.
+In particular every lower power is bounded by a constant times
+$\|x\|+\|A^m x\|$. These inequalities also prove that $A^m$
+is closed: if $x_k$ and $A^m x_k$ converge, apply the inequalities
+to differences to see that all lower powers are Cauchy, and use
+closedness of $A$ successively to identify their limits.
+
+The resolvent identity gives commutation of the resolvents and
+local norm continuity in $t>0$. Direct algebra gives
+\[
+ F_t=t^{-1}I-\frac{(1-t)R}{t}S_t,
+ \qquad
+ F_t^{-1}=tI+(1-t)R(R+A)^{-1},
+ \qquad
+ F_t^m=(R+A)^mS_t^m.
+\]
+All compositions in the last identity are defined on the entire
+Hilbert space by the range equality already proved. The operators
+$T_t$ are contractions. For $x\in\operatorname{Dom}A$,
+$T_tx-x=-tS_tAx\to0$. Density and contractivity extend this
+strong convergence to every vector, and a finite telescoping sum
+then gives $T_t^m\to I$ strongly.
+
+Suppose $\sup_t\|F_t^m u\|<\infty$. Set $v_t=T_t^m u$.
+Then $v_t\in\operatorname{Dom}A^m$, $v_t\to u$ strongly, and
+\[
+ (R+A)^m v_t=R^mF_t^m u
+\]
+is bounded. Along a sequence tending to zero choose a weakly
+convergent subsequence of the right side, with limit $w$.
+Weak continuity of the bounded inverse $(R+A)^{-m}$ gives
+$u=(R+A)^{-m}w$. Thus $u\in\operatorname{Dom}A^m$.
+Conversely, for such a $u$, commutation gives
+\[
+ F_t^m u=R^{-m}T_t^m(R+A)^m u.
+\]
+Contractivity and strong convergence prove both the claimed limit
+and equality for the supremum, including \eqref{power-detection}.
+
+For \eqref{sharp-resolvent}, take $x\in\operatorname{Dom}A^2$.
+The real parts of $(x,Ax)$ and $(A^2x,Ax)$ vanish. Therefore
+\[
+ \|(\lambda-A)(\mu-A)x\|^2
+   =\|(\lambda\mu+A^2)x\|^2
+          +(\lambda+\mu)^2\|Ax\|^2.
+\]
+Insert $x=(\lambda-A)^{-1}(\mu-A)^{-1}y$ and apply the
+resolvent identity. This proves the stated bound. The same
+arguments apply with $A$ replaced by $-A$.
+\end{proof}
+
+\subsection{Horizontal resolvent estimates}
+
+\begin{lemma}[Horizontal resolvent estimates]\label{flow-good}
+Put $H_\mu=(\mu+A)^{-1}$ for $\mu$ sufficiently large. The same
+assertions hold with any degree and with either sign of $A$.
+There is an auxiliary norm $E$ of test forms such that
+\begin{align*}
+ E(e^{-\phi/2}\psi)&\le C_{\phi,X}
+ \bigl(Q_\phi(\psi)^{1/2}+\|\psi\|_\phi\bigr),\\
+ E(\mu H_\mu y)&\le C_X E(y),\\
+ \|Y H_\mu y\|+\|H_\mu Y y\|&\le C_Y\mu^{-1/2} E(y)
+\end{align*}
+for first-order $Y$ horizontal near the boundary and supported
+elsewhere only on compact interior sets. Different source and target
+bundles in the last expression use their respective resolvents.
+An order-zero factor with arbitrary smooth coefficients is permitted
+within $Y$. For a fixed smooth coefficient $m$ whose adjoint acts
+only on the normal component in a collar, $\|m^*y\|_{H^1}$
+is bounded by $C_m E(y)$ there.
+\end{lemma}
+
+\begin{proof}
+Choose radial cutoffs with overlapping regions. Use the $L^2$ norm
+of $y$, the $L^2$ norms of all barred horizontal derivatives in a
+collar, the $H^1$ norm of the normal component in a collar, and the
+$H^1$ norm away from a smaller collar. These may be expressed using
+a cutoff identically one on $-a<r<0$, supported where $X=e^hT$,
+and a second cutoff identically one away from $-a<r<0$, with their
+squares bounded below in the transition. The interior support may
+be enlarged to include the supports of all interior errors occurring
+in the proof. Their transition regions are fixed independently of
+$\mu$. Use finitely many globally defined barred horizontal fields
+obtained by projecting the ambient coordinate fields, or equivalently
+use a finite set of local frames and cutoffs. Multiplication by a
+scalar radial cutoff commutes with $A$. An arbitrary tangential partition
+cutoff need not commute. To compare with such local norms, express every
+local horizontal field as a smooth combination of the projected global
+fields and conversely on each compact chart support. Differentiating a
+partition cutoff or frame matrix contributes only a bounded zeroth-order
+term. Adapted frame changes send the normal projection to the same normal
+slots, so their $H^1$ product rule differentiates only that normal
+component. A finite square partition reconstructs the globally localized
+components. The two resulting auxiliary norms are therefore equivalent
+with fixed constants. Stability proved for the radial reference norm
+implies stability for the local norm without commuting tangential cutoffs
+through $A$. The first inequality and the
+normal-component assertion follow from \eqref{basic-id} and the
+zero extension argument. In the other inequalities use the estimates
+in separate radially localized regions. The normal projection is
+parallel along the flow. On any $H^1$ localized component one has
+$\|\mu H_\mu w\|_{H^1}\le C\|w\|_{H^1}$. Indeed the first derivatives
+of the real flow and the bundle transport are bounded by
+$C\exp(C|t|)$ on the compact closure, by differentiating their
+defining ordinary differential equations. Integrate against
+$\mu e^{-\mu t}$ on $t\ge0$. The same argument works in the
+interior where $X$ is allowed to vanish.
+
+It remains to estimate the horizontal fields in the collar where
+$X$ and the horizontal fields span the level tangent bundle.
+In the following estimates a smooth radial cutoff is included in the
+input, so no derivative of that cutoff is necessary in the
+horizontal calculation. Write $z=H_\mu y$. Unitarity gives
+$\|z\|\le\mu^{-1}\|y\|$ and $\|Az\|\le\|y\|$, the latter also
+following by expanding $\|(\mu+A)z\|^2$.
+Let $D_H$ denote all real horizontal derivatives and $\bar L$
+a spanning collection of barred ones. Tangential integration by
+parts gives
+\[
+ \|D_H z\|^2\le C\bigl(\|\bar Lz\|^2+
+   (\|Az\|+\|D_Hz\|+\|z\|)\|z\|\bigr).
+\]
+Indeed the difference between the squared norms of $Lz$ and
+$\bar Lz$ consists of the pairing with $[L,\bar L]z$ and terms
+from smooth divergences or cutoffs. There is no boundary integral.
+The bracket decomposes in $X$ and horizontal fields with bounded
+coefficients. After absorption the right hand side gives
+$\|D_Hz\|\le C(\|\bar Lz\|+\mu^{-1/2}\|y\|)$.
+Commuting $\bar L$ through $\mu+A$ in turn gives
+\[
+ \mu\|\bar Lz\|\le C\bigl(\|\bar Ly\|+
+             \|Az\|+\|D_Hz\|+\|z\|\bigr).
+\]
+For this estimate one may use the same degree connection on the
+coefficient array $\bar Lz$ and handle frame changes as smooth
+coefficients. The commutator contains only level-tangential first
+derivatives. The two inequalities now imply
+$\mu\|\bar Lz\|\le C(\|\bar Ly\|+\|y\|)$ and
+$\|D_H z\|\le C\mu^{-1/2}E(y)$. This proves stability on $E$
+and the required bound when $Y$ is on the left of the resolvent.
+The adjoint of a horizontal field is again a horizontal field up
+to smooth coefficients and order zero. For a first-order horizontal
+bundle map, moving $H_\mu$ across it gives
+\[
+ H_\mu Y=YH_\mu'+H_\mu(YA'-AY)H_\mu'.
+\]
+Its new first-order operator is level-tangential and so decomposes
+in $A'$, horizontal derivatives, and order zero in the collar.
+The first resolvent has norm at most $\mu^{-1}$ and
+$\|A'H_\mu' y\|\le\|y\|$. On compact interior regions the previous
+$H^1$ bound applies. This proves the other ordering. These calculations
+can first be made on smooth data. For any fixed finite differentiation
+order the transport formula for $H_\mu$ preserves that Sobolev
+order once $\mu$ exceeds the corresponding flow growth exponent.
+For the present proof it suffices to carry out these calculations on
+$H^2$ inputs, choose the flow threshold through order two, and use ordinary
+$H^2$ approximation for the integrations by parts. The final weak-domain
+extension uses the genuine joint graph core directly. It does not require
+a separate density theorem for an auxiliary graph space.
+In particular, the resolvent-stability and horizontal estimates above
+impose no adjoint boundary condition on their input. In the finite
+binomial argument below they can first be applied to arbitrary $H^k$
+arrays: every intermediate resolvent output remains in $H^k$ for the
+chosen threshold. Only the source bound involving $Q_\phi(\psi)$ uses
+the boundary condition on $\psi$. Extending the final weak estimate
+uses the proved joint graph core directly; it does not require an
+intermediate resolvent output to belong to that joint domain.
+\end{proof}
+
+
+\subsection{A binomial identity for both reciprocal orderings}\label{sec:binomial}
+
+Fix an integer $s\ge1$. A prime denotes the target degree of $d$.
+For a chosen sign of the skew-adjoint generator write
+\[
+ H_\lambda=(\lambda+A)^{-1},\qquad
+ \mathcal D B=A'B-BA.
+\]
+All scales below are at least a fixed sufficiently large $R$.
+Only $H^2$ is needed to justify the identities: the flow formula makes
+the resolvents bounded on $H^2$ when their scales exceed the growth
+threshold through order two. Every $H^1$ section belongs to the generator
+domain, by smooth approximation in $H^1$ and closedness of the generator.
+Consequently the first-order expressions below map $H^2$ into the actual
+domains needed in each calculation. No assertion that a fixed resolvent
+preserves every smooth order is used.
+
+The phrase ``first-order operator'' in this calculation means its
+smooth differential expression on $H^1$, not a realization with additional
+boundary conditions. Thus $B:H^1\to L^2$ and $B:H^2\to H^1$.
+Each $B_k=\mathcal D^kd$ has precisely this meaning.
+
+To see explicitly why a single threshold suffices, differentiating the
+flow, Jacobian, and parallel-transport equations through the finite orders
+needed for $H^1$ and $H^2$ gives
+\[
+ \|\mathcal U_{j,t}\|_{H^\ell\to H^\ell}
+       \le C_\ell e^{\omega_\ell|t|},\qquad \ell=1,2.
+\]
+Take common constants over the finitely many degrees. The Laplace formula
+\[
+ (\lambda+\epsilon A_j)^{-1}
+  =\int_0^\infty e^{-\lambda\tau}\mathcal U_{j,-\epsilon\tau}\,d\tau,
+ \qquad \epsilon\in\{-1,1\},
+\]
+then converges in both Sobolev spaces when $\lambda>\omega_\ell$.
+Its inclusion into $L^2$ equals the actual $L^2$ resolvent. Hence one
+$R_0>1+2\max(0,\omega_1,\omega_2)$ works for both signs and all degrees.
+There is no claim of boundedness on every Sobolev order at this fixed scale.
+
+On an $H^2$ input, $A'B$ is defined because $Bu\in H^1\subset\operatorname{Dom}A'$;
+$BA$ is defined because $Au\in H^1$, where the differential expression
+$B$ acts. Their separate outputs are initially in $L^2$. Their
+second-order cancellation makes their difference a first-order expression,
+whose output is in $H^1$. These facts justify the regrouping below.
+
+Put $\Delta=\mu-\lambda$ and
+\[
+ Q=(\lambda+A)(\mu+A)^{-1}=I-\Delta H_\mu,
+ \qquad Q^{-1}=I+\Delta H_\lambda.
+\]
+For a first-order source-to-target operator $B$ one has on $H^2$
+\begin{equation}
+ Q'BQ^{-1}=B+\Delta H_\mu'(\mathcal D B)H_\lambda.
+ \label{one-conjugation-D}
+\end{equation}
+Indeed expansion of the bounded rational factors gives
+\begin{align*}
+ Q'BQ^{-1}-B
+ &=\Delta BH_\lambda-\Delta H_\mu'B
+                  -\Delta^2H_\mu'BH_\lambda\\
+ &=\Delta H_\mu'
+       \bigl[(\mu+A')B-B(\lambda+A)-\Delta B\bigr]H_\lambda\\
+ &=\Delta H_\mu'(A'B-BA)H_\lambda.
+\end{align*}
+For $B=\mathcal D^k d$ the apparent second-order part cancels,
+because the source and target generators have the same scalar principal
+field. All these operators are first order, as proved above. Conjugation
+by $Q$ commutes with multiplication by powers of $H_\mu'$ on the left
+and $H_\lambda$ on the right. Induction in \eqref{one-conjugation-D}
+therefore gives the exact single sum
+\begin{equation}
+ (Q')^s dQ^{-s}
+  =\sum_{k=0}^s\binom{s}{k}\Delta^k
+       (H_\mu')^k(\mathcal D^k d)H_\lambda^k.
+ \label{binomial-form}
+\end{equation}
+More explicitly, put
+$T_k=(H_\mu')^kB_kH_\lambda^k$. Each term follows the chain
+\[
+ H^2\xrightarrow{H_\lambda^k}H^2
+ \xrightarrow{B_k}H^1\xrightarrow{(H_\mu')^k}H^1.
+\]
+Commutation of same-generator rational functions and
+\eqref{one-conjugation-D}, applied to the $H^2$ vector
+$H_\lambda^ku$, give
+\[
+ Q'T_kQ^{-1}=T_k+\Delta T_{k+1}.
+\]
+Pascal's identity proves the finite sum. No commutator is applied to an
+uncontrolled nonlocal sandwich, no $H^{2k}$ input is needed, and no
+unreduced product of unbounded polynomial powers is introduced.
+
+Set $F_t=(R+A)(R+tA)^{-1}$, $0<t\le1$. For $V=F_t^s$ take
+$(\lambda,\mu)=(R,R/t)$ and the positive generator. The scalar factor
+$t^{-s}$ cancels in conjugation. For $V=(F_t^*)^{-s}$ use the negative
+generator and $(\lambda,\mu)=(R/t,R)$; its scalar factor $t^s$ also
+cancels. Thus in both orderings
+\[
+ \theta_t:=\frac{|\Delta|}{\lambda+\mu}
+          =\frac{1-t}{1+t}.
+\]
+For $K_V=d-V'dV^{-1}$ and $C=dA-A'd$, the $k=1$ term in
+\eqref{binomial-form} is exactly
+\[
+ K_{V,1}=s\Delta H_\mu' C H_\lambda.
+\]
+Replacing $A$ by $-A$ replaces $C$ by $-C$ but leaves its coefficient
+relative to the new characteristic derivative unchanged. In particular
+the distinguished coefficient remains $\varepsilon(\beta)+C_N$.
+
+\paragraph{The sharp two-scale characteristic bound.}
+For any skew-adjoint $A$,
+\begin{equation}
+ \|A(\lambda-A)^{-1}(\mu-A)^{-1}\|
+       \le\frac1{\lambda+\mu}.
+ \label{two-scale-D}
+\end{equation}
+For $z\in\operatorname{Dom}A^2$, skew-adjointness makes the real
+cross term vanish in
+\[
+ \|(\lambda-A)(\mu-A)z\|^2
+ =\|(\lambda\mu+A^2)z\|^2
+       +(\lambda+\mu)^2\|Az\|^2.
+\]
+Apply this identity to
+$z=(\lambda-A)^{-1}(\mu-A)^{-1}v$. The resolvent identities place
+this vector in $\operatorname{Dom}A^2$. This proves
+\eqref{two-scale-D}. The constant is sharp, as the scalar example
+$A=i\sqrt{\lambda\mu}$ shows; this example concerns only the multiplier
+bound.
+
+Let $m=\varepsilon(\beta)+C_N$. The adjoint representative of the
+characteristic part of $K_{V,1}$ is
+\[
+ -s\Delta A H_\lambda^*m^*H_\mu'^*.
+\]
+The exact cross-degree coefficient identity is
+\[
+ m^*H_\mu'^*-H_\mu^*m^*
+    =H_\mu^*L_m H_\mu'^*,\qquad
+ L_m=m^*A'-Am^*.
+\]
+Here $L_m$ is order zero: the derivative on the input cancels, since
+the scalar principal field agrees in both degrees. Neither commutation
+with the connection nor preservation of the normal splitting is assumed
+for an arbitrary smooth $m$. The preceding characteristic expression
+is therefore
+\[
+ -s\Delta A H_\lambda^*H_\mu^*m^*
+ -s\Delta A H_\lambda^*H_\mu^*L_mH_\mu'^*.
+\]
+By \eqref{two-scale-D}, the second summand has norm at most
+$C_s\theta_t\mu^{-1}\|y\|\le C_s\theta_tR^{-1}E(y)$ on an input $y$.
+The leading part with $m=\varepsilon(\beta)$ has norm at most
+\[
+ s\theta_t\|\varepsilon(\beta)^*y\|.
+\]
+For $m=C_N$, use $C_N^*=C_N^*P_N$, where $P_N$ is the normal
+form projection on the support of $C_N$. Parallel transport gives
+$A'P_N=P_NA'$ there. Differentiating the bounded coefficient and this
+normal component shows
+$\|AC_N^*y\|\le C E(y)$. Since
+\[
+ \frac{|\Delta|}{\lambda\mu}
+ =\theta_t(\lambda^{-1}+\mu^{-1})\le2\theta_tR^{-1},
+\]
+the leading normal-output contribution is bounded by
+$C_s\theta_tR^{-1}E(y)$ as well.
+
+\paragraph{Uniform control of every remainder.}
+For each $k\ge1$ write, with actual smooth coefficients,
+\[
+ \mathcal D^k d=m_k A+Y_k+b_k,
+\]
+where $Y_k$ is horizontal near the boundary and may contain arbitrary
+first derivatives on a compact interior set, and $b_k$ is order zero.
+The adjoint of $Y_k$ has the same description. No normal boundary term
+occurs when transposing these level-tangential first-order operators.
+All calculations below are on $H^2$ and hence are legitimate there.
+
+Put $L=\max(\lambda,\mu)$ and $\ell=\min(\lambda,\mu)$. Then
+$|\Delta|/L\le2\theta_t$, and
+$(|\Delta|/L)^k\le2^k\theta_t$ for $k\ge1$.
+Up to its sign and binomial coefficient, the characteristic remainder is
+\[
+ \Delta^k(H_\lambda^*)^k(-A)m_k^*(H_\mu'^*)^k y.
+\]
+If $\mu\ge\lambda$, consume one source resolvent with $A$ to obtain
+\[
+ C_k|\Delta|^k\lambda^{1-k}\mu^{-k}\|y\|
+       \le C_k2^k\theta_tR^{1-k}\|y\|.
+\]
+If $\lambda\ge\mu$, commute $A$ past $m_k^*$, paying the bounded
+zeroth-order commutator, and consume one target resolvent instead. This
+gives
+\[
+ C_k|\Delta|^k\lambda^{-k}
+          (\mu^{1-k}+\mu^{-k})\|y\|
+       \le C_k2^{k+1}\theta_tR^{1-k}\|y\|.
+\]
+For $k\ge2$ both are bounded by $C_k\theta_tR^{-1}E(y)$.
+An order-zero term has norm at most
+\[
+ C_k|\Delta|^k\lambda^{-k}\mu^{-k}\|y\|
+       \le C_k2^k\theta_tR^{-k}\|y\|.
+\]
+
+For a horizontal/interior term, Lemma~\ref{flow-good} gives both
+resolvent orderings. If $\mu\ge\lambda$, place a source resolvent
+next to $Y_k^*$ and use stability of $E$ under the target resolvents:
+\[
+ C_k|\Delta|^k\lambda^{1/2-k}\mu^{-k}E(y)
+       \le C_k2^k\theta_tR^{1/2-k}E(y).
+\]
+If $\lambda\ge\mu$, put $Y_k^*$ next to a target resolvent instead:
+\[
+ C_k|\Delta|^k\lambda^{-k}\mu^{1/2-k}E(y)
+       \le C_k2^k\theta_tR^{1/2-k}E(y).
+\]
+These estimates include the horizontal term at $k=1$, whose largest
+permitted size is $C_s\theta_tR^{-1/2}E(y)$. The constants use the
+fixed finite list of coefficient derivatives through order $s$; they
+are independent of $t$ and of increasing $R$. Combining all terms gives
+\begin{equation}
+ \|K_V^\dagger y\|
+  \le s\theta_t\|\varepsilon(\beta)^*y\|
+       +C_s\theta_tR^{-1/2}E(y).
+ \label{est-V}
+\end{equation}
+The dagger denotes the explicitly constructed $L^2$ representative in
+the tangential pairing, obtained by transposing the finite sum
+\eqref{binomial-form}. It does not assert an unproved domain for an
+unbounded conjugated differential. Every commutator term vanishes at $t=1$.
+
+\subsection{The weighted weak commutator estimate}\label{sec:weak-pairing}
+Proposition~\ref{prop:weight} and compactness give, after a collar cutoff of
+$\beta$ and for some fixed $c>0$, the simultaneous global estimate
+\[
+ H_\phi\ge M\partial\phi\otimes\overline{\partial\phi}
+            +J\bar\beta\otimes\beta+cI.
+\]
+Shrinking a cutoff of modulus at most one only decreases its rank-one
+term, and so does not require a new weight or a new $J$.
+The weighted basic identity gives, for $y=e^{-\phi/2}\psi$ in positive
+degree,
+\begin{equation}
+ J\|\varepsilon(\beta)^*y\|^2
+ +M\|\varepsilon(\bar\partial\phi)^*y\|^2
+ +c\|y\|^2\le Q_\phi(\psi).
+ \label{simultaneous-curvature-D}
+\end{equation}
+The degree factor in the last term is at least one. Thus
+$E(y)\le C_\phi Q_\phi(\psi)^{1/2}$ by Lemma~\ref{flow-good}.
+
+Put $W=e^{\phi/2}V$. For a smooth input $f$ and a smooth admissible
+test $\psi$, the exact product rule is
+\[
+ e^{-\phi/2}\delta_\phi\psi
+   =\delta_0y+\tfrac12\varepsilon(\bar\partial\phi)^*y.
+\]
+The flow resolvents give $Vf\in H^2$ at fixed $t>0$, so the actual
+adjoint boundary condition of $\psi$ justifies the first integration
+by parts below. Subsequent transpositions involve only the
+level-tangential commutator:
+\begin{align*}
+ &(Wf,\delta_\phi\psi)_\phi-(W'df,\psi)_\phi\\
+ &\quad=(dVf-V'df,y)
+          +\tfrac12(Vf,\varepsilon(\bar\partial\phi)^*y)\\
+ &\quad=(Vf,K_V^\dagger y)
+          +\tfrac12(Vf,\varepsilon(\bar\partial\phi)^*y).
+\end{align*}
+Use \eqref{est-V} and apply Cauchy--Schwarz to the two positive
+rank-one terms in \eqref{simultaneous-curvature-D} together. Since
+$\|Vf\|=\|Wf\|_\phi$ exactly, this proves
+\begin{equation}
+ \begin{split}
+ &\left|(Wf,\delta_\phi\psi)_\phi-(W'df,\psi)_\phi\right|\\
+ &\quad\le
+ \left[\left(\frac{s^2\theta_t^2}{J}+\frac1{4M}\right)^{1/2}
+          +C_s\theta_tR^{-1/2}\right]
+       \|Wf\|_\phi Q_\phi(\psi)^{1/2}.
+ \end{split}
+ \label{sharp-weak-comm-D}
+\end{equation}
+This holds for both reciprocal choices of $W$, with the same fixed
+geometric data and a common constant after taking the maximum over
+the finitely many degrees.
+
+To pass to an arbitrary $f\in\operatorname{Dom}d_q^0$, use the proved
+maximal graph core. At fixed $t>0$, $W$ and $W'$ are bounded on their
+$L^2$ spaces, so both weak pairings and the right side converge.
+No assertion $Vf\in\operatorname{Dom}d_q^0$ is needed for this rough
+limit. Approximate an arbitrary joint-domain $\psi$ by the actual joint
+graph core; its two graph outputs and its energy converge. This proves
+\eqref{sharp-weak-comm-D} on precisely the domains used in the next
+section.
+
+For a prescribed small $\kappa_0>0$, choose $M,J$ first so that
+$\kappa_*=(s^2/J+1/(4M))^{1/2}<\kappa_0$. The DF hypothesis supplies
+one exponent, one defining multiplier and one weight. Fix all of them,
+and then all the cutoffs, connection and flow. Their coefficient bounds
+determine finite $R_0$ and $C_s$. Finally choose one
+\[
+ R\ge R_0,\qquad C_sR^{-1/2}<\kappa_0-\kappa_*.
+\]
+Then a single $\kappa<\kappa_0$ gives, simultaneously for every $0<t\le1$,
+every relevant degree and both reciprocal choices,
+\begin{equation}
+ \left|(Wf,\delta_\phi\psi)_\phi-(W'df,\psi)_\phi\right|
+       \le\kappa\|Wf\|_\phi Q_\phi(\psi)^{1/2}.
+ \label{weak-comm}
+\end{equation}
+Taking $\kappa_0=1/4$ supplies the uniform smallness required below.
+Arbitrary but finite smooth bounds and oscillation of the chosen
+multiplier affect only the final scale $R$ and finite constants. No
+quantifier is reversed and no uniform bound over all defining functions
+is assumed.
+
+
+For a fixed $f\in\operatorname{Dom}d_q^0$, define the weak
+defect on the joint-domain energy space by
+\[
+ \Lambda_{W,f}(\psi)
+   =(Wf,\delta_\phi\psi)_\phi-(W'df,\psi)_\phi.
+\]
+The energy norm is a genuine norm in positive degree. Equation
+\eqref{weak-comm} says exactly that
+$\|\Lambda_{W,f}\|_{Q_\phi^*}\le\kappa\|Wf\|_\phi$.
+This is the dual-energy formulation of the estimate. It is not a
+claim that the two pieces of the distributional differential of
+$Wf$ separately belong to $L^2$. The full-domain minimal solution
+and its adjoint, constructed by H\"ormander duality, are the tests
+that convert this estimate into the bounded operator identity
+needed next.
+
+\section{Transport of the Hilbert complex}\label{sec:transport}
+
+The relation to the criteria of~\cite{Straube2008,LiuStraube}, including their
+additional hypotheses, is described in Section~\ref{sec:introduction}.
+
+We now use the uniform weak commutator estimate for both reciprocal
+regularizers to obtain direct bounds for the transported
+Hilbert-complex Laplacian. All constants below may depend on the
+fixed weight and on the fixed differentiation order, but not on
+the regularization parameter.
+
+We distinguish the unweighted spaces $H_q^0$ from the spaces $H_q$ with
+the fixed weighted inner product
+\[
+ (u,v)_\phi=\int_\Omega \langle u,v\rangle e^{-\phi}.
+\]
+The inner products are linear in the first argument.  The maximal
+distributional operators $d_q=\bar\partial$ have the same domains as
+sets in these two spaces.  Write $d_q^0$ when their unweighted Hilbert
+space realization needs to be indicated.  Write $\delta_q=d_q^*$ for
+the weighted adjoint, from degree $q+1$ to degree $q$.  Put
+\[
+ Z_q=\ker d_q,\qquad F_q=Z_q^{\perp_\phi},
+\]
+and denote the weighted orthogonal projections onto these two spaces
+by $P_q$ and $P_{F_q}$.  Thus $Z_q$ is also the underlying closed
+subspace $\ker d_q^0$.  We set $d_n=0$.
+
+\subsection{Reference solution operators}
+
+\begin{lemma}[Fixed reference solution operators]\label{lem:reference-solutions}
+Suppose that the positive-degree weighted basic estimate holds:
+\[
+ \|v\|_\phi^2\le c_j
+ \bigl(\|d_jv\|_\phi^2+\|\delta_{j-1}v\|_\phi^2\bigr),
+ \qquad 1\le j\le n.
+\]
+There are bounded operators $S_j:H_j\longrightarrow F_{j-1}$, for
+$1\le j\le n$, such that
+\[
+ d_{j-1}S_j=P_j,\qquad
+ S_jd_{j-1}=P_{F_{j-1}}\quad\hbox{on }\operatorname{Dom}d_{j-1}.
+\]
+Each $S_j$ is the minimal solution on $Z_j$ and is zero on $F_j$.
+Its adjoint satisfies
+\[
+ S_j^*g\in Z_j\cap\operatorname{Dom}\delta_{j-1},\qquad
+ \delta_{j-1}S_j^*g=P_{F_{j-1}}g,
+ \qquad
+ Q_\phi(S_j^*g)=\|P_{F_{j-1}}g\|_\phi^2 .
+\]
+In particular the reference complex, and hence also the unweighted
+complex, is exact in positive degrees.
+\end{lemma}
+
+\begin{proof}
+Here is the H\"ormander duality construction with the scalar basic
+estimate in the statement. For $g\in Z_j$ and
+$v\in\operatorname{Dom}\delta_{j-1}$, the full-domain projection
+identity proved in Proposition~\ref{prop:hormander-solution} gives
+$P_jv\in Z_j\cap\operatorname{Dom}\delta_{j-1}$ and
+$\delta_{j-1}P_jv=\delta_{j-1}v$. Hence
+\[
+ |(g,v)_\phi|=|(g,P_jv)_\phi|
+ \le c_j^{1/2}\|g\|_\phi\|\delta_{j-1}v\|_\phi.
+\]
+Riesz representation on
+$\overline{\operatorname{ran}\delta_{j-1}}=F_{j-1}$ produces
+the unique minimal solution $S_jg\in F_{j-1}$ with
+$d_{j-1}S_jg=g$ and
+$\|S_jg\|_\phi\le c_j^{1/2}\|g\|_\phi$. As in that proposition,
+testing against the entire adjoint domain proves membership in
+the maximal differential domain. Extend this solution by zero on
+$F_j$, so that $S_j=S_jP_j$ and $d_{j-1}S_j=P_j$.
+For the specific strictly plurisubharmonic weight used below,
+\eqref{eq:hormander-inverse-curvature} gives the sharper
+inverse-curvature bound on closed inputs.
+
+If $a\in\operatorname{Dom}d_{j-1}$, both $a$ and
+$S_jd_{j-1}a$ solve the same equation, and the latter is
+perpendicular to $Z_{j-1}$. It follows that
+$S_jd_{j-1}a=P_{F_{j-1}}a$.
+Since $S_j=S_jP_j$, its adjoint has range in $Z_j$. For every
+$a\in\operatorname{Dom}d_{j-1}$ and every $g\in H_{j-1}$,
+\[
+ (d_{j-1}a,S_j^*g)_\phi
+   =(S_jd_{j-1}a,g)_\phi
+   =(a,P_{F_{j-1}}g)_\phi.
+\]
+This proves $S_j^*g\in\operatorname{Dom}\delta_{j-1}$ and
+$\delta_{j-1}S_j^*g=P_{F_{j-1}}g$ on the full adjoint test domain.
+Together with $d_jS_j^*g=0$, it proves the exact energy identity.
+The construction also proves exactness in every positive degree.
+Equivalence of the two fixed $L^2$ norms preserves maximal
+domains and exactness, so the unweighted complex is exact as well.
+\end{proof}
+
+The fixed strictly plurisubharmonic weight of Proposition~\ref{prop:weight}
+supplies the hypothesis of Lemma~\ref{lem:reference-solutions}. No Sobolev estimate for a
+weighted inverse is used below. Write $\sigma_j=\|S_j\|$.
+
+\subsection{The original unweighted inverse}
+The projection reconstruction and Hodge factorization in this
+subsection are classical; their explicit weighted/unweighted form
+appears in~\cite[Section~2, (13)--(19)]{CelikStraube2009}. They do
+not by themselves transfer Sobolev regularity between metrics.
+
+Let $P_j^0$ denote unweighted orthogonal projection onto $Z_j$.
+Equivalence of the fixed norms makes each $S_j$ a bounded operator
+on the corresponding unweighted spaces as well. Therefore
+\[
+ C_j^0=(I-P_{j-1}^0)S_jP_j^0
+\]
+is the bounded unweighted minimal solution of $d_{j-1}^0$, extended
+by zero on $Z_j^{\perp_0}$. It is a right inverse on $Z_j$,
+and $C_j^0d_{j-1}^0=I-P_{j-1}^0$ on the differential domain.
+Taking adjoints gives
+$(d_{j-1}^0)^*(C_j^0)^*=I-P_{j-1}^0$, with membership in the
+adjoint domain on every input. The range of $(C_j^0)^*$ is in $Z_j$.
+Consequently the restrictions
+\[
+ d_{j-1}^0:Z_{j-1}^{\perp_0}\cap\operatorname{Dom}d_{j-1}^0
+       \longrightarrow Z_j,
+ \qquad
+ (d_{j-1}^0)^*:Z_j\cap\operatorname{Dom}(d_{j-1}^0)^*
+       \longrightarrow Z_{j-1}^{\perp_0}
+\]
+have inverses $C_j^0$ and $(C_j^0)^*$, respectively.
+The orthogonal splitting $H_q^0=Z_q\oplus Z_q^{\perp_0}$
+therefore gives the bounded positive-degree inverse
+\[
+ N_q^0=(C_q^0)^*C_q^0+C_{q+1}^0(C_{q+1}^0)^*,
+ \qquad C_{n+1}^0=0 .
+\]
+Each factor is an inverse of the indicated closed differential on
+its stated domain, so this formula maps into the natural domain of
+$d_{q-1}^0(d_{q-1}^0)^*+(d_q^0)^*d_q^0$ and gives both inverse
+identities. This proves the required unweighted existence using
+bounded $L^2$ operators alone.
+The minimal solution on $Z_j$, with range perpendicular to $Z_{j-1}$,
+is unique: the difference of two such solutions is both in $Z_{j-1}$
+and perpendicular to it. Its zero extension on $Z_j^{\perp_0}$ is
+therefore unique as well. Thus $C_j^0$ and $N_q^0$ are independent
+of the auxiliary weight used to construct them. Equivalently, two
+two-sided inverses of the same closed operator agree. They may be
+fixed once for all Sobolev orders; subsequent choices of a weight
+and a flow only estimate these fixed unweighted operators.
+
+\subsection{Weak corrections and the full defect estimate}
+\label{sec:weak-correction}
+
+The following Hilbert-space observation explains precisely what a
+small $L^2$ correction does. The Hilbert-complex setting is classical
+\cite{BruningLesch1992}; the proof is included to fix the domains.
+
+\begin{lemma}[Weak minimal correction]\label{lem:weak-correction}
+Let $d:\operatorname{Dom}d\subset H\to K$ and
+$e:\operatorname{Dom}e\subset K\to L$ be closed densely defined
+operators with $\operatorname{ran}d\subset\ker e$. Put
+$Z=\ker d$, $F=Z^\perp$, and let $P_F$ be orthogonal projection
+onto $F$. For $v\in H$ and $a\ge0$, the following are equivalent:
+\[
+ |(v,d^*\psi)|\le a\|d^*\psi\|
+       \quad(\psi\in\ker e\cap\operatorname{Dom}d^*),
+ \qquad \|P_Fv\|\le a.
+\]
+The vector $c=P_Fv$ is the unique correction of least norm for
+which $v-c\in\ker d$.
+\end{lemma}
+
+\begin{proof}
+Let $P$ denote orthogonal projection in $K$ onto $\ker e$.
+For every $u\in\operatorname{Dom}d$ and
+$\psi\in\operatorname{Dom}d^*$,
+\[
+ (du,P\psi)=(du,\psi)=(u,d^*\psi).
+\]
+Thus $P\psi\in\operatorname{Dom}d^*$ and
+$d^*P\psi=d^*\psi$. The adjoint images of the allowed tests
+therefore equal $\operatorname{ran}d^*$, which is dense in $F$.
+The displayed inequality is equivalent, by continuity, to
+$|(v,w)|\le a\|w\|$ for every $w\in F$. Taking $w=P_Fv$
+proves the asserted norm bound; the converse is Cauchy--Schwarz.
+Finally every correction with $v-c\in Z$ has $F$ component
+$P_Fv$, and adding a nonzero $Z$ component increases its squared
+norm. This proves minimality and uniqueness.
+\end{proof}
+
+This lemma is a weak statement. For a merely $L^2$ input $v$ it
+does not assert that $d(P_Fv)$ is an $L^2$ form. In particular it
+does not authorize solving a strong differential equation with an
+unverified $L^2$ right-hand side. For the transported closed
+vectors below, it gives the kernel-angle estimate. The uniform
+inverse estimate requires the weak defect on \emph{all} vectors
+of the transported differential domain, not only its kernel.
+
+More precisely, let $\mathcal D:\operatorname{Dom}\mathcal D
+\subset H_q\to H_{q+1}$ be closed and densely defined, and suppose
+that on a graph core
+\[
+ |(u,\delta_q\psi)_\phi-(\mathcal D u,\psi)_\phi|
+ \le\kappa\|u\|_\phi Q_\phi(\psi)^{1/2}
+\]
+for every joint-domain test $\psi$. Put
+$\psi=S_{q+1}^*g$. The exact energy identity in
+Lemma~\ref{lem:reference-solutions} gives
+\[
+ |(S_{q+1}\mathcal D u-P_{F_q}u,g)_\phi|
+ \le\kappa\|u\|_\phi\|P_{F_q}g\|_\phi.
+\]
+Consequently $S_{q+1}\mathcal D-P_{F_q}$ extends from the core
+to a bounded operator of norm at most $\kappa$. Graph-core
+approximation gives the same identity on
+$\operatorname{Dom}\mathcal D$. Notice that the possibly large
+norm of $S_{q+1}$ does not enter the small constant: its adjoint
+has the exact energy identity. This is the duality step used in
+the transport proof below. It does not assert
+$\operatorname{Dom}\mathcal D\subset\operatorname{Dom}d_q$.
+
+
+\subsection{Uniform reciprocal transport}
+
+\begin{proposition}[Uniform transport from a weak commutator estimate]\label{prop:transport}
+For $0<t\le1$, suppose that
+\[
+ W_{\pm,q,t}:H_q^0\longrightarrow H_q
+\]
+are bounded invertible maps, locally continuous in operator norm as
+functions of $t$, and that
+\[
+ W_{-,q,t}=(W_{+,q,t}^*)^{-1},
+ \qquad W_{\pm,q,1}=U,\qquad Uf=e^{\phi/2}f.
+\]
+Here the adjoint in the reciprocal identity is between the indicated
+Hilbert spaces.  Define the transported closed operators by
+\[
+ d_{\pm,q,t}
+   =W_{\pm,q+1,t}\,d_q^0\,W_{\pm,q,t}^{-1},
+ \qquad
+ \operatorname{Dom}d_{\pm,q,t}
+   =W_{\pm,q,t}\operatorname{Dom}d_q^0.
+\]
+Suppose that one constant $0\le\kappa<1/2$ works in both estimates
+\begin{align*}
+ &\left|(W_{\pm,q,t}f,\delta_q\psi)_\phi
+       -(W_{\pm,q+1,t}d_q^0f,\psi)_\phi\right|\\
+ &\hspace{15mm}\le
+ \kappa\|W_{\pm,q,t}f\|_\phi
+ \bigl(\|d_{q+1}\psi\|_\phi^2+\|\delta_q\psi\|_\phi^2\bigr)^{1/2},
+ \qquad 0\le q<n,
+\end{align*}
+for a graph core of $d_q^0$ and for all $\psi$ in the joint weighted
+form domain in degree $q+1$.  Then the mixed Laplacian
+\[
+ \widetilde\Box_{q,t}
+  =d_{+,q-1,t}d_{-,q-1,t}^*
+       +d_{-,q,t}^*d_{+,q,t}
+\]
+has a bounded inverse at every positive degree.  Its inverse and the
+two operators obtained by applying $d_{+,q,t}$ or
+$d_{-,q-1,t}^*$ to that inverse are bounded uniformly in $t$.
+Moreover, on the natural operator domains,
+\[
+ \widetilde\Box_{q,t}
+   =W_{+,q,t}\Box_q^0W_{+,q,t}^{-1},
+ \qquad
+ \widetilde N_{q,t}
+   =W_{+,q,t}N_q^0W_{+,q,t}^{-1}.
+\]
+The top-degree second summand is interpreted as zero.
+\end{proposition}
+
+\begin{proof}
+We give the domain arguments and uniform bounds explicitly.  Suppress
+$t$ when no confusion is possible.
+
+\emph{A bounded perturbation after applying the reference solution.}
+For a core element $u=W_{\pm,q,t}f$, define
+\[
+ K_{\pm,q,t}u
+     =S_{q+1}d_{\pm,q,t}u-P_{F_q}u.
+\]
+Both terms take values in $F_q$.  In the weak commutator inequality
+take $\psi=S_{q+1}^*g$.  Lemma~\ref{lem:reference-solutions} gives
+\[
+ (K_{\pm,q,t}u,g)_\phi
+   =(d_{\pm,q,t}u,S_{q+1}^*g)_\phi
+        -(u,\delta_qS_{q+1}^*g)_\phi
+\]
+and
+\[
+ |(K_{\pm,q,t}u,g)_\phi|
+       \le\kappa\|u\|_\phi\|P_{F_q}g\|_\phi.
+\]
+Thus $K_{\pm,q,t}$ extends to a bounded map $H_q\to F_q$ with
+norm at most $\kappa$.  The image under $W_{\pm,q,t}$ of a graph
+core of $d_q^0$ is a graph core of $d_{\pm,q,t}$.  Closed graph
+approximation and boundedness of $S_{q+1}$ therefore give the identity
+\begin{equation}
+ S_{q+1}d_{\pm,q,t}u
+     =P_{F_q}u+K_{\pm,q,t}u,
+ \qquad u\in\operatorname{Dom}d_{\pm,q,t}.       \label{eq:bounded-transported-differential}
+\end{equation}
+This is the required bounded identity.  It does not require an
+element of $\operatorname{Dom}d_{\pm,q,t}$ to lie in
+$\operatorname{Dom}d_q$.
+
+If the original weak commutator estimate is initially stated only
+for smooth tests satisfying the adjoint boundary condition, joint
+graph density extends it to the tests used here.  The two terms on
+its left are continuous in that graph norm.  In particular no
+smoothness assertion about $S_{q+1}^*g$ is needed.
+
+\emph{Both kernel compressions are onto.}
+Put
+\[
+ Z_{\pm,q,t}=\ker d_{\pm,q,t}=W_{\pm,q,t}Z_q.
+\]
+Equation \eqref{eq:bounded-transported-differential}, applied to a kernel vector, gives
+\begin{equation}
+ \|P_{F_q}z\|_\phi\le\kappa\|z\|_\phi,
+ \qquad z\in Z_{\pm,q,t}.                     \label{eq:kernel-angle}
+\end{equation}
+In the top degree the kernels are the entire space, and the same
+statement is immediate.  On the fixed weighted Hilbert space $Z_q$
+consider, for either sign,
+\[
+ T_{\pm,q,t}=P_qW_{\pm,q,t}|_{Z_q}.
+\]
+The fixed equivalence of the source and target norms and \eqref{eq:kernel-angle} imply
+that this operator is bounded below for each $t>0$.  It is locally
+norm-continuous.  Its range projection
+\[
+ T_{\pm,q,t}
+ (T_{\pm,q,t}^*T_{\pm,q,t})^{-1}T_{\pm,q,t}^*
+\]
+is therefore locally norm-continuous; these adjoints are taken on
+the fixed weighted space $Z_q$.  At $t=1$ its compression is positive
+and coercive:
+\[
+ (P_qUf,f)_\phi=(Uf,f)_\phi
+     \ge\min_{\overline\Omega}e^{\phi/2}\,\|f\|_\phi^2,
+ \qquad f\in Z_q.
+\]
+Its range projection is consequently the identity.  A proper
+orthogonal projection has distance one from the identity.
+Continuity and connectedness of $(0,1]$ show that both compressions
+are onto for every $t>0$.
+
+It follows that each $Z_{\pm,q,t}$ is the graph, over $Z_q$, of a
+bounded map $G_{\pm,q,t}:Z_q\to F_q$, with
+\begin{equation}
+ \|G_{\pm,q,t}\|
+       \le \frac{\kappa}{\sqrt{1-\kappa^2}}.    \label{eq:kernel-graph-bound}
+\end{equation}
+The surjectivity just proved is essential in the next step.
+
+\emph{The uniformly transverse splitting.}
+Put $F_{-,q,t}=Z_{-,q,t}^{\perp_\phi}$.  Reciprocity gives
+\[
+ (W_{+,q,t}u,W_{-,q,t}v)_\phi=(u,v)_0.
+\]
+It follows that
+\[
+ H_q=Z_{+,q,t}\mathbin{\dotplus}F_{-,q,t},
+ \qquad
+ F_{-,q,t}=W_{+,q,t}(Z_q^{\perp_0}).
+\]
+Let $E_{q,t}$ be the projection onto $Z_{+,q,t}$ along this
+complement.  From \eqref{eq:kernel-graph-bound}, every $n\in F_{-,q,t}$ has the form
+$n=-G_{-,q,t}^*y+y$ with $y\in F_q$.  Consequently
+$\|P_qn\|_\phi\le\kappa\|n\|_\phi$.  Combining this with \eqref{eq:kernel-angle} for
+$m\in Z_{+,q,t}$ gives
+\[
+ |(m,n)_\phi|\le2\kappa\|m\|_\phi\|n\|_\phi.
+\]
+The same statements hold with the signs interchanged. Thus, with $p_\kappa=(1-4\kappa^2)^{-1/2}$,
+\begin{equation}
+ \|E_{q,t}\|,\ \|I-E_{q,t}\|\le p_\kappa.       \label{eq:oblique-projection-bound}
+\end{equation}
+
+\emph{Uniform bounds for the transported original solutions.}
+For either sign put
+\[
+ \mathcal C_{\pm,j,t}
+   =W_{\pm,j-1,t}C_j^0W_{\pm,j,t}^{-1},
+ \qquad
+ E_{\pm,j,t}=W_{\pm,j,t}P_j^0W_{\pm,j,t}^{-1}.
+\]
+Here $E_{+,j,t}=E_{j,t}$; the argument giving \eqref{eq:oblique-projection-bound} also bounds
+$E_{-,j,t}$ by $p_\kappa$. These are bounded operators for each
+fixed $t>0$, and the exact transported differential domains give
+\[
+ \operatorname{ran}\mathcal C_{\pm,j,t}
+   \subseteq\operatorname{Dom}d_{\pm,j-1,t},
+ \qquad
+ d_{\pm,j-1,t}\mathcal C_{\pm,j,t}=E_{\pm,j,t}.
+\]
+Reciprocity and the minimality of the original solution give
+\[
+ \operatorname{ran}\mathcal C_{\pm,j,t}
+   \subseteq W_{\pm,j-1,t}(Z_{j-1}^{\perp_0})
+   =Z_{\mp,j-1,t}^{\perp_\phi}.
+\]
+Every vector $u$ in the last space satisfies
+\[
+ \|P_{F_{j-1}}u\|_\phi
+       \ge a_\kappa\|u\|_\phi,
+ \qquad a_\kappa=\sqrt{1-\kappa^2},
+\]
+by the graph estimate already used to prove \eqref{eq:oblique-projection-bound}.
+Apply \eqref{eq:bounded-transported-differential} to $u=\mathcal C_{\pm,j,t}f$. It follows that
+\[
+ (a_\kappa-\kappa)\|\mathcal C_{\pm,j,t}f\|_\phi
+   \le\|S_jd_{\pm,j-1,t}\mathcal C_{\pm,j,t}f\|_\phi
+   \le\sigma_jp_\kappa\|f\|_\phi.
+\]
+Since $a_\kappa>\kappa$, the constants
+\[
+ B_j=\frac{p_\kappa\sigma_j}{a_\kappa-\kappa},
+ \qquad B_{n+1}=0,
+\]
+give the uniform bounds
+$\|\mathcal C_{\pm,j,t}\|\le B_j$.
+Only the actual transported domains were used here. No inclusion
+of a transported domain in a reference differential domain is needed.
+
+\emph{The inverse and its two first-order actions.}
+The original canonical-solution identities proved above also give
+\[
+ (d_{q-1}^0)^*N_q^0=C_q^0,
+ \qquad d_q^0N_q^0=(C_{q+1}^0)^*.
+\]
+For example, $(d_{q-1}^0)^*$ applied to the first summand of the
+formula for $N_q^0$ gives $C_q^0$; the second summand lies in
+$Z_q^{\perp_0}=\ker(d_{q-1}^0)^*$ and contributes zero. The other
+identity follows in the same way. The product-domain assertions
+preceding this proposition justify both applications.
+
+Reciprocity yields, with the indicated Hilbert-space adjoints,
+\[
+ \mathcal C_{-,j,t}^*
+   =W_{+,j,t}(C_j^0)^*W_{+,j-1,t}^{-1}.
+\]
+Consequently the original Hodge formula gives the bounded-operator
+identity
+\[
+ W_{+,q,t}N_q^0W_{+,q,t}^{-1}
+   =\mathcal C_{-,q,t}^*\mathcal C_{+,q,t}
+      +\mathcal C_{+,q+1,t}\mathcal C_{-,q+1,t}^*.
+\]
+Its norm is at most $B_q^2+B_{q+1}^2$. Similarly,
+\begin{align*}
+ W_{+,q-1,t}(d_{q-1}^0)^*N_q^0W_{+,q,t}^{-1}
+     &=\mathcal C_{+,q,t},\\
+ W_{+,q+1,t}d_q^0N_q^0W_{+,q,t}^{-1}
+     &=\mathcal C_{-,q+1,t}^*,
+\end{align*}
+whose norms are at most $B_q$ and $B_{q+1}$, respectively.
+
+Finally, equality of closed operators and their adjoint domains gives
+\[
+ d_{-,q,t}^*
+   =W_{+,q,t}(d_q^0)^*W_{+,q+1,t}^{-1}.
+\]
+Both compositions and both intersections of domains therefore
+transform exactly under $W_+$. Thus the natural domain of the mixed
+Laplacian is $W_{+,q,t}\operatorname{Dom}\Box_q^0$, and on that domain
+\[
+ \widetilde\Box_{q,t}
+   =W_{+,q,t}\Box_q^0W_{+,q,t}^{-1}.
+\]
+The bounded operator just estimated is its two-sided inverse, since
+$N_q^0$ is the original inverse with its actual operator domain.
+The two first-order bounds above are therefore precisely the asserted
+bounds for that mixed inverse. The top-degree terms containing
+$C_{n+1}^0$ are zero. No degree-zero Neumann inverse is used.
+\end{proof}
+
+\section{Recovery of Sobolev regularity}\label{sec:sobolev}
+
+\subsection{Removal of the regularizer}\label{sec:regularizer-removal}
+
+Take the skew-adjoint flow lifts $A_q$ and put, for a fixed positive
+integer $m$,
+\[
+ F_{q,t}=(R+A_q)(R+tA_q)^{-1},\qquad
+ W_{+,q,t}=UF_{q,t}^{m},\qquad
+ W_{-,q,t}=U(F_{q,t}^*)^{-m}.
+\]
+The operator norm continuity required above holds locally for $t>0$
+by the resolvent identity in Lemma~\ref{resolvent-elementary}. These maps are bounded and invertible
+at each such $t$, they are reciprocal, and their value at $t=1$ is
+$U$.  The uniform weak commutator estimate supplies the remaining
+hypothesis of Proposition~\ref{prop:transport}.
+
+Canceling the unitary $U$ in its conclusions gives, uniformly in
+$t$,
+\begin{align*}
+ \|F_{q,t}^{m}N_q^0f\|_0
+     &\le C_m\|F_{q,t}^{m}f\|_0,\\
+ \|F_{q+1,t}^{m}d_q^0N_q^0f\|_0
+     &\le C_m\|F_{q,t}^{m}f\|_0,\\
+ \|F_{q-1,t}^{m}(d_{q-1}^0)^*N_q^0f\|_0
+     &\le C_m\|F_{q,t}^{m}f\|_0.
+\end{align*}
+Terms outside the form-degree range are zero.
+Every $H^m$ section belongs to $\operatorname{Dom}A^m$:
+approximate it by smooth sections in $H^m$, use the differential
+bound $\|A^m f\|_0\le C_m\|f\|_{H^m}$, and use the closedness
+of $A^m$ proved in Lemma~\ref{resolvent-elementary}. Smooth sections
+belong to every finite power domain by differentiating the smooth
+flow at time zero. The same lemma therefore gives
+\[
+ \sup_{0<t\le1}\|F_{q,t}^m f\|_0
+   =R^{-m}\|(R+A_q)^m f\|_0
+   \le C_m\|f\|_{H^m}.
+\]
+Apply the power-domain characterization
+\eqref{power-detection} separately to the three fixed $L^2$ outputs
+in the preceding inequalities. They all belong to their respective
+$\operatorname{Dom}A^m$, and their $A^m$ norms are bounded by
+$C_m\|f\|_{H^m}$. This establishes characteristic regularity
+without a prior smoothness assumption on any of those outputs.
+All auxiliary data remain fixed while $t$ is removed.
+
+\subsection{Weak Sobolev recovery on the full exterior algebra}\label{sec:weak-recovery}
+
+This uses the standard benign-derivative and noncharacteristic
+recovery principles of~\cite{Straube2010}; their weighted use
+also appears in~\cite[Lemma 1 and Section~4]{LiuStraube}. For a related
+same-order characterization of graph embeddings through Bergman
+projections, see~\cite[Theorem 1.1]{Straube2025}. That result is
+not used in place of the transverse-power recovery proved here.
+
+In this subsection the metric and adjoint are unweighted.  Put
+\[
+ D=d+d^*,\qquad
+ \operatorname{Dom}D=\operatorname{Dom}d\cap\operatorname{Dom}d^*
+\]
+on the full exterior algebra. The adjoint also forms a complex:
+if $v\in\operatorname{Dom}d^*$ and $z\in\operatorname{Dom}d$, then
+$(d^*v,dz)=(v,d^2z)=0$. The definition of the adjoint therefore
+implies $d^*v\in\operatorname{Dom}d^*$ and $(d^*)^2v=0$.
+If $b\in\operatorname{Dom}D$,
+then $db\in\operatorname{Dom}d$ and $d(db)=0$.  The adjoint identity
+therefore gives
+\begin{equation}
+ (db,d^*b)=(d(db),b)=0,
+ \qquad \|Db\|_0^2=\|db\|_0^2+\|d^*b\|_0^2.             \label{eq:dirac-energy}
+\end{equation}
+This is valid for sums of different degrees.  Applying the smooth
+Morrey--Kohn inequality degree by degree and then using the joint
+core proved above controls all coefficient barred derivatives by
+$C(\|Db\|_0+\|b\|_0)$.  In any fixed adapted chart the same statement
+holds after changing frame and absorbing the coordinate volume
+density, with an additional harmless zeroth-order term.
+
+Let $A$ be the skew-adjoint lift constructed in Section~\ref{sec:flow}.  In a
+smaller boundary collar its scalar principal field is tangent to
+the level sets and transverse to their complex tangents.  In the
+flat-density adapted frame write
+\[
+ A=X+\Gamma(y,r).
+\]
+Preservation of the unit normal covector by the connection gives
+\begin{equation}
+ [\Gamma,\varepsilon_n]=[\Gamma,\iota_n]=0.               \label{eq:connection-normal-commutation}
+\end{equation}
+The additional scalar term from the volume density does not change
+these identities.
+
+Let $H_1,\ldots,H_{2n-2}$ be a local smooth real
+frame for the horizontal tangent bundle, acting on coefficient
+arrays componentwise.  Then $H_1,\ldots,H_{2n-2},X$ span all
+level-tangential directions, and all these scalar vector fields
+are tangent to every nearby level of $r$.
+
+For an $H^1$ array $h$, supported in this chart and satisfying the
+zero-normal-slot trace condition, one has
+\begin{equation}
+ \sum_a\|H_a h\|_0
+       \le C\bigl(\|Dh\|_0+\|Ah\|_0+\|h\|_0\bigr).    \label{eq:first-order-recovery}
+\end{equation}
+Here is a direct verification.  Choose complex horizontal fields
+$L_j$ whose real and imaginary parts span the $H_a$.  Tangential
+integration by parts, using
+$L_j^*=-\bar L_j+$ a smooth zeroth-order term, bounds
+$\sum_j\|L_jh\|_0^2$ by $\sum_j\|\bar L_jh\|_0^2$ plus
+\[
+ C\left(\sum_a\|H_a h\|_0+\|Ah\|_0+\|h\|_0\right)\|h\|_0.
+\]
+Indeed $[L_j,\bar L_j]$ is level-tangential and hence a smooth
+combination of the $H_a$ and $X=A-\Gamma$.  Young's inequality
+absorbs the horizontal first-derivative terms.  The barred-derivative
+bound following \eqref{eq:dirac-energy} then proves \eqref{eq:first-order-recovery}.  All integrations have no
+normal boundary term.  The identity extends to these $H^1$ arrays
+by their $H^1$ smooth approximation established above.
+
+We next establish the a priori estimate
+\begin{equation}
+ \|v\|_{H^m}
+ \le C_m\left(\|A^m v\|_0+\|Dv\|_{H^{m-1}}
+                               +\|v\|_{H^{m-1}}\right)       \label{eq:smooth-higher-recovery}
+\end{equation}
+locally for $v\in H^m$ with zero normal-slot trace.  First consider
+level-tangential derivatives.  If $P$ is a word of length $m-1$ in
+the $H_a$ and $A$, then $Pv\in H^1$ and has the same trace
+condition.  This follows because tangential differentiation
+preserves a zero trace and \eqref{eq:connection-normal-commutation} preserves the normal-slot
+subspace. More explicitly, ordinary smooth approximation in $H^m$
+and the trace bound just proved give, in boundary distributions,
+$\operatorname{Tr}(Pv)=P_{b\Omega}\operatorname{Tr}(v)$ for a
+level-tangential word. To see the passage for a word of length $k$,
+apply the $H^1$ trace bound to the differentiated smooth approximants
+and test the boundary identity against a smooth boundary function,
+transferring its $k$ tangential derivatives by integration by parts.
+This uses ordinary $H^m$ density, not density by forms satisfying
+extra higher-order boundary conditions. Furthermore
+\begin{equation}
+ [D,P]\text{ is level-tangential of order at most }m-1.   \label{eq:level-tangential-commutator}
+\end{equation}
+To check this, \eqref{eq:normal-dirac-decomposition} has constant $C_\nu$; the scalar $H_a$ commute
+with it, and \eqref{eq:connection-normal-commutation} implies that $A$ commutes with it as an algebraic
+matrix.  Thus neither $[D,H_a]$ nor $[D,A]$ contains a normal
+derivative.  Each is tangential of order at most one.  The product
+commutator identity proves \eqref{eq:level-tangential-commutator}.  The cancellation of the
+second-order part also uses that each $H_a$ and $A$ has a scalar
+principal symbol.
+
+Apply \eqref{eq:first-order-recovery} to $Pv$.  Its $D$ term is bounded by
+\[
+ C_m\bigl(\|Dv\|_{H^{m-1}}+\|v\|_{H^{m-1}}\bigr).
+\]
+A tangential word of length $m$ containing a horizontal factor can
+be commuted so that one such factor is on the left.  Every error
+has order at most $m-1$, because brackets of the tangential
+first-order factors are again tangential of order at most one.
+The $APv$ term furnished by \eqref{eq:first-order-recovery} has one fewer horizontal factor
+than the word being estimated.  Induction on the number of
+horizontal factors, starting with the sole word $A^m$, bounds all
+tangential words of length $m$ by the right side of \eqref{eq:smooth-higher-recovery}.
+The spanning property converts this to the bound for all ordinary
+tangential coordinate derivatives of order $m$.
+
+To recover derivatives containing normal factors, solve \eqref{eq:normal-dirac-decomposition} for
+$\partial_r v$.  For $1\le k\le m$ and $|\alpha|=m-k$, apply
+$\partial_r^{k-1}\partial_y^\alpha$ to that equation.  The
+term $\partial_r^{k-1}\partial_y^\alpha Dv$ has total order
+$m-1$ on $Dv$ and is controlled by $\|Dv\|_{H^{m-1}}$.
+Each highest-order derivative arising from
+$C_j\partial_{y_j}v$ has total order $m$ and only $k-1$ normal
+factors.  Every term in which a derivative falls on a coefficient
+has order at most $m-1$ on $v$.  Induction on $k$ therefore bounds
+all derivatives of order $m$, proving \eqref{eq:smooth-higher-recovery}.  This proof applies
+directly to $H^m$ arrays: its only energy estimate is \eqref{eq:first-order-recovery} on
+$H^1$ arrays.  In particular, it requires no approximation in
+$H^m$ by odd or even reflections.
+
+Interior localizations cause no boundary issue.  In the Cartesian
+frame the real principal symbol of $D$ satisfies
+$\sigma_D(\xi)^*\sigma_D(\xi)=|\xi|^2 I/4$.
+Fourier transformation of an interior compactly supported
+localization consequently gives the usual first-order elliptic
+estimate.  In conjunction with \eqref{eq:smooth-higher-recovery} on finitely many boundary
+patches this proves its global counterpart for $H^m$ joint-domain
+forms.  Localization commutators with $D$ have order zero and those
+with $A^m$ have order at most $m-1$.
+
+We now remove the assumption $b\in H^m$.  Precisely, suppose
+\[
+ b\in\operatorname{Dom}D\cap\operatorname{Dom}A^m,
+ \qquad Db\in H^{m-1}.
+\]
+We prove regularity and the estimate by induction on $m$, with
+$m=0$ meaning just the given $L^2$ membership.  The elementary power estimate in Lemma~\ref{resolvent-elementary}
+gives, for every $0\le j\le m$,
+\[
+ \|A^j b\|_0\le C_m(\|A^m b\|_0+\|b\|_0).
+\]
+The induction hypothesis therefore supplies $b\in H^{m-1}$ and
+bounds its $H^{m-1}$ norm by
+\begin{equation}
+ E_m=\|A^m b\|_0+\|Db\|_{H^{m-1}}+\|b\|_0.             \label{eq:recovery-energy}
+\end{equation}
+
+Let $v$ be a boundary localization of $b$, written in the flat-density
+adapted frame, and put $v_\epsilon=J_\epsilon v$.  The domain result
+\eqref{eq:smoothing-adjoint} proves $v_\epsilon\in\operatorname{Dom}D$ without appealing
+to a trace of $v$.  The first-order commutator estimates give
+\begin{equation}
+ \|Dv_\epsilon\|_{H^{m-1}}
+ \le C_m\bigl(\|Dv\|_{H^{m-1}}+\|v\|_{H^{m-1}}\bigr).
+                                                               \label{eq:regularized-recovery-bound}
+\end{equation}
+Also
+\[
+ [A^m,J_\epsilon]
+   =\sum_{\ell=0}^{m-1}
+        A^\ell[A,J_\epsilon]A^{m-1-\ell}
+\]
+is uniformly bounded from $H^{m-1}$ to $L^2$.  For each summand,
+$A^{m-1-\ell}$ maps $H^{m-1}$ to $H^\ell$,
+$[A,J_\epsilon]$ is uniformly bounded on $H^\ell$, and $A^\ell$
+maps $H^\ell$ to $L^2$.  It follows that
+\begin{equation}
+ \|A^m v_\epsilon\|_0
+ \le C_m\bigl(\|A^m v\|_0+\|v\|_{H^{m-1}}\bigr).       \label{eq:characteristic-word-bound}
+\end{equation}
+The identity is valid in distributions, so it does not assume an
+unproved $H^m$ derivative of $v$.  The localized $A^m v$ belongs
+to $L^2$ by the distributional product rule and the already proved
+$H^{m-1}$ regularity of $b$.
+At this stage $A^m v_\epsilon$ denotes that distributional
+differential expression. After the next paragraph proves
+$v_\epsilon\in H^m$, it also belongs to the generator power domain
+and agrees with that power, by the flow realization proved earlier.
+
+For a fixed $\epsilon$, tangential convolution gives
+$\partial_{y_j}v_\epsilon\in H^{m-1}$, with a bound that may depend
+on $\epsilon$.  Equations \eqref{eq:normal-dirac-decomposition} and \eqref{eq:regularized-recovery-bound} now imply
+\[
+ \partial_r v_\epsilon
+  =C_\nu^{-1}\left(Dv_\epsilon
+       -\sum_jC_j\partial_{y_j}v_\epsilon-C_0v_\epsilon\right)
+       \in H^{m-1}.
+\]
+Thus $v_\epsilon\in H^m$ \emph{before} \eqref{eq:smooth-higher-recovery} is applied.  Its
+adjoint membership gives zero normal-slot trace.  Using \eqref{eq:smooth-higher-recovery},
+\eqref{eq:regularized-recovery-bound}, and \eqref{eq:characteristic-word-bound}, we obtain a uniform bound
+$\|v_\epsilon\|_{H^m}\le C_m E_m$.  Since $v_\epsilon\to v$ in
+$L^2$, weak compactness in $H^m$ proves $v\in H^m$ with the same
+bound.  Interior localizations are handled by the Fourier estimate
+already described, using $b\in H^{m-1}$ to control cutoff terms.
+A finite cover proves
+\begin{equation}
+ \boxed{\displaystyle
+ \|b\|_{H^m}
+   \le C_m\bigl(\|A^m b\|_0+\|Db\|_{H^{m-1}}+\|b\|_0\bigr).}
+                                                               \label{eq:weak-recovery}
+\end{equation}
+This proves the weak full-exterior-algebra recovery statement for
+arbitrary elements of the indicated joint domains.  No preliminary
+higher-order boundary trace or graph-density statement beyond the
+independently proved first-order core is used.
+
+Finally let $f\in H^m$ have positive form degree $q$, and set
+\[
+ u=N_q^0f,\qquad w=Du.
+\]
+The Hilbert-complex Laplacian is $D^2$ with its actual operator domain.
+Indeed nilpotence already gives $du\in\operatorname{Dom}d$ and
+$d^*u\in\operatorname{Dom}d^*$ for $u\in\operatorname{Dom}D$.
+Hence $Du\in\operatorname{Dom}D$ is equivalent, by subtracting
+these two known-domain vectors, to
+$du\in\operatorname{Dom}d^*$ and
+$d^*u\in\operatorname{Dom}d$.
+On this precise intersection $D^2u=dd^*u+d^*du$.
+Thus $u\in\operatorname{Dom}D^2$, $w\in\operatorname{Dom}D$, and
+$Dw=f$.  The characteristic estimates proved above apply to $u$
+and to both degree components of $w$.  Apply \eqref{eq:weak-recovery} first to $w$:
+\[
+ \|w\|_{H^m}
+       \le C_m\bigl(\|A^m w\|_0+\|f\|_{H^{m-1}}+\|w\|_0\bigr)
+       \le C_m'\|f\|_{H^m}.
+\]
+Then apply it to $u$, using $Du=w$, to obtain
+\[
+ \|N_q^0f\|_{H^m}\le C_m''\|f\|_{H^m}.
+\]
+This proves the integer Sobolev conclusion from the uniform weak
+commutator estimate.  The interpolation argument below gives the nonnegative real
+orders for the same unweighted operator.  The only weighted
+solution operators used in this section were fixed bounded
+$L^2$ operators; no high-order weighted regularity assertion was
+required.
+
+
+\subsection{Interpolation for the unweighted operator}\label{sec:interpolation}
+For completeness take the restriction-space definition of the
+ordinary Sobolev norm on $\Omega$. At the two integers $m,m+1$
+one has a single linear extension bounded at both orders.
+In a flattened half-space chart use a finite reflected sum
+$\sum_{\ell=1}^{m+1} c_\ell f(x,-\ell r)$ across the boundary,
+where the Vandermonde equations $\sum c_\ell(-\ell)^j=1$ for
+$0\le j\le m$ match the one-sided derivatives. For $m=0$ this
+is even reflection. Change of variables bounds all the integer
+derivatives integrally, and matching the derivatives through
+order $m$ prevents delta terms after differentiation to order
+$m+1$. A partition of unity and a cutoff give the asserted
+extension, first on smooth functions and then by the usual
+inward-translation mollification on each chart. In particular the
+integer restriction and derivative norms are equivalent.
+Write $\mathcal R$ for restriction and $E$ for this extension.
+The map $B=EN_q\mathcal R$ on the full real space is bounded at
+orders $m$ and $m+1$. For $0<\theta<1$ put $w=1+|\xi|^2$.
+Minimizing pointwise after Fourier transformation gives
+\[
+ \inf_{g=g_0+g_1}\{\|g_0\|_{H^m}^2+
+             t^2\|g_1\|_{H^{m+1}}^2\}
+ =\int w^m \frac{t^2w}{1+t^2 w}|\widehat g(\xi)|^2\,d\xi .
+\]
+Integrating with $t^{-2\theta}\,dt/t$ gives a finite positive
+constant times $\|g\|_{H^{m+\theta}}^2$. Applying $B$ to any
+decomposition bounds the infimum for $Bg$ by a fixed multiple of
+the infimum for $g$. Thus $B$ is bounded at $m+\theta$ as well.
+Restrict back to $\Omega$ and take the infimum over extensions of
+the datum. This proves the real-order estimate for the same
+unweighted operator as in the integer-order argument.
+
+
+\section{Proof of the main theorem}\label{sec:completion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a positive integer $m$. First choose $M,J$ so that
+\[
+ \frac{m}{\sqrt J}+\frac{1}{2\sqrt M}<\frac18.
+\]
+The index hypothesis and Proposition~\ref{prop:weight} then give one exponent, one global defining multiplier
+$h$, and one smooth weight $\phi$. Fix these data, the collar
+cutoffs, and the induced normal-preserving connection. They determine
+the real field $X$ and its lifts $A_q$ before the regularization
+parameter is introduced.
+
+Choose a single $R$ larger than all finite-order transport thresholds
+and all absorption thresholds needed in degrees $0,\ldots,n$.
+There are only finitely many degrees. With this $R$ fixed,
+\eqref{weak-comm} holds for both reciprocal regularizers with one
+$\kappa<1/4$, simultaneously in the degrees in which a differential
+is present, and uniformly for every $0<t\le1$. Proposition~\ref{prop:transport} therefore bounds the conjugations of $N_q^0$ and its
+two first differential outputs uniformly in $t$, for every $q\ge1$.
+The regularizer-removal argument in Section~\ref{sec:regularizer-removal}
+and the weak recovery estimate \eqref{eq:weak-recovery} give the asserted $H^m$ bound for the original unweighted $N_q^0$.
+Lemma~\ref{lem:reference-solutions} and the construction in
+Section~\ref{sec:transport} give order zero. Interpolation in
+Section~\ref{sec:interpolation} gives every nonnegative real order.
+Since $m$ was arbitrary, the preceding constructions and estimates prove
+the stated nonnegative-order Sobolev conclusion.
+Lemma~\ref{norm-comparison} also identifies these estimates with the
+ordered weak derivatives and intrinsic Slobodeckij norms.
+In particular smooth data on the closure have
+smooth solutions on the closure, by Sobolev embedding in boundary
+charts.
+\end{proof}
+
+\appendix
+
+\section{Intrinsic fractional Sobolev norms}
+\label{sec:norm-comparison}
+
+The estimates of Section~\ref{sec:sobolev} use restriction-space Sobolev
+norms. We now compare them with intrinsic norms defined by weak derivatives
+and Slobodeckij seminorms. This comparison is independent of the Neumann
+operator.
+Write $d=2n$, let $m\ge0$ be an integer, and let $0<\vartheta<1$.
+For a scalar function define
+\begin{align*}
+ \|f\|_{W^{m+\vartheta,2}(\Omega)}^2
+ &=\sum_{|\alpha|\le m}\|D^\alpha f\|_{L^2(\Omega)}^2\\
+ &\quad+\sum_{|\alpha|=m}
+ \iint_{\Omega\times\Omega}
+ \frac{|D^\alpha f(x)-D^\alpha f(y)|^2}
+ {|x-y|^{d+2\vartheta}}\,dx\,dy .
+\end{align*}
+All derivatives here are distributional derivatives represented in $L^2$.
+An infinite integral means infinite energy. At $\vartheta=0$ the
+double-integral terms are omitted.
+
+\begin{lemma}[Fractional norm comparison]\label{norm-comparison}
+On a bounded smooth domain, the preceding intrinsic norm is equivalent
+to the restriction norm of $H^{m+\vartheta}(\mathbb R^d)$.
+Replacing multi-indices by all ordered words of coordinate derivatives
+gives an equivalent norm. The same assertions hold coefficientwise for
+forms, including the integer endpoint $\vartheta=0$.
+\end{lemma}
+
+\begin{proof}
+First, for any $g\in L^2(\mathbb R^d)$, Tonelli's theorem and Plancherel's
+identity, with both sides allowed to be infinite, give
+\[
+ \iint \frac{|g(x)-g(y)|^2}{|x-y|^{d+2\vartheta}}\,dx\,dy
+ =c_{d,\vartheta}\int |\xi|^{2\vartheta}
+                       |\widehat g(\xi)|^2\,d\xi .
+\]
+Indeed the Fourier multiplier of $g(\,\cdot+h)-g$ is
+$e^{i\xi\cdot h}-1$, and rotation and scaling give
+\[
+ \int\frac{|e^{i\xi\cdot h}-1|^2}{|h|^{d+2\vartheta}}\,dh
+ =c_{d,\vartheta}|\xi|^{2\vartheta}.
+\]
+The constant is finite because the numerator is $O(|h|^2)$ at zero
+and bounded at infinity; it is strictly positive for $\xi\ne0$.
+Apply this identity to the derivatives of order $m$. The finite polynomial
+$\sum_{|\alpha|=m}|\xi^\alpha|^2$ is bounded above and below by positive
+multiples of $|\xi|^{2m}$. Including the lower derivatives therefore
+identifies the full-space intrinsic norm with the Bessel norm.
+Restriction of its nonnegative integrals shows that every full-space
+extension bounds the intrinsic norm on $\Omega$.
+
+For the converse, first work on $r<0$. Solve the finite Vandermonde system
+\[
+ \sum_{\ell=1}^{m+1}c_\ell(-\ell)^k=1,
+ \qquad 0\le k\le m,
+\]
+and define $Ef=f$ on $r<0$ and
+$Ef(y,r)=\sum_{\ell=1}^{m+1}c_\ell f(y,-\ell r)$ on $r>0$.
+Matching derivatives through order $m-1$ proves that this is a bounded
+integer-order extension with the indicated piecewise derivative formulas.
+One proves that assertion first on smooth functions by integration by parts,
+where the interface contributions cancel, and then on $W^{m,2}$ by
+inward translation and convolution. The additional matching equation at
+order $m$ is used below; it does not presume a trace for the rough top
+derivative.
+
+If $D^\alpha$, $|\alpha|=m$, has $k$ normal factors, its exterior value is
+$\sum_\ell d_\ell g(y,-\ell r)$, where
+$g=D^\alpha f$, $d_\ell=c_\ell(-\ell)^k$, and
+$\sum_\ell d_\ell=1$. For $x_d<0<y_d$, put
+$y_\ell=(y',-\ell y_d)$. The exact cancellation
+\[
+ g(x)-\sum_\ell d_\ell g(y_\ell)
+   =\sum_\ell d_\ell\bigl(g(x)-g(y_\ell)\bigr)
+\]
+and finite-dimensional Cauchy--Schwarz reduce the cross-interface seminorm
+to a sum of intrinsic seminorms. More explicitly,
+$|x-y_\ell|\le\ell|x-y|$ and the change of variables has Jacobian
+$dy=\ell^{-1}dy_\ell$. Each resulting integral is bounded by a fixed
+multiple of the intrinsic double integral over two interior points.
+For two exterior points use the same reflection index on both points;
+then $|x_\ell-y_\ell|\le\ell|x-y|$ and the two Jacobian factors are
+$\ell^{-1}$. Interior pairs need no estimate. This proves the fractional
+extension bound without assuming additional regularity of the top derivative.
+
+For completeness, multiplication by a smooth bounded Lipschitz cutoff
+preserves a fractional seminorm. Expand
+\[
+ \chi(x)g(x)-\chi(y)g(y)
+ =\chi(x)(g(x)-g(y))+(\chi(x)-\chi(y))g(y).
+\]
+The first term is controlled by the original seminorm. For the second use
+$|\chi(x)-\chi(y)|\le C\min(|x-y|,1)$; its squared kernel is integrable
+for $0<\vartheta<1$ and gives a multiple of $\|g\|_2^2$.
+Smooth boundary charts and their inverses are bi-Lipschitz with bounded
+Jacobians on the fixed patches, so change of variables preserves the
+fractional estimate. Their derivatives and the derivatives of cutoffs create
+smooth multiples of derivatives of orders at most $m$. Top-order derivatives
+are controlled by the given intrinsic norm. Each lower derivative belongs
+to $W^{1,2}$ and has a fractional bound obtained from the already established
+integer-order extension and
+$(1+|\xi|^2)^\vartheta\le1+|\xi|^2$.
+Thus this argument does not use the fractional extension theorem circularly.
+A finite partition of unity, the local reflected extension, and interior
+extensions produce a full-space extension bounded by the intrinsic norm.
+The cutoffs have support strictly inside their coordinate patches;
+double-integral interactions with the artificial patch exterior are
+bounded by the $L^2$ term using that positive separation. Thus patching
+does not silently introduce an additional cross-boundary seminorm.
+This proves both norm inequalities.
+
+Finally, distributional real derivatives commute because their actions on
+smooth compactly supported tests commute. An ordered word with multi-index
+$\alpha$ therefore gives $D^\alpha f$. The ordered-word norm counts that
+derivative $|\alpha|!/\alpha!$ times; these are positive finite multiplicities
+bounded at fixed $d,m$. This applies equally to the top fractional terms.
+Changing an $L^2$ representative changes the integrand only on a product-null
+set, so no representative-dependent energy is introduced. Summing over the
+finitely many form coefficients proves the statement for forms.
+At the integer endpoint use the integer extension alone, with no fractional
+integral at exponent zero.
+\end{proof}
+
+For the inverse already constructed, apply Lemma~\ref{norm-comparison} to
+both the datum and its image in the restriction-space estimate. The resulting
+constant depends on the fixed domain, degree, and order, and is independent
+of the datum. The operator remains the same original unweighted inverse
+at every order.
+
+\section{Holomorphic extension and weighted solution estimates}
+\label{sec:ot-scope}
+
+The weighted solution operators used in the argument solve
+$\bar\partial u=f$ for distributionally closed forms on the entire
+domain. Their existence follows from the weighted
+$\bar\partial$ theory of H\"ormander~\cite{HormanderBook} and
+minimality in the relevant Hilbert spaces. It is useful to distinguish
+this input from the holomorphic extension theorem of Ohsawa and
+Takegoshi~\cite{OT1987}. The comparison below is independent of the Sobolev argument.
+
+\begin{theorem}[Ohsawa--Takegoshi slice extension]
+Let $D\subset\mathbb C^m\times\mathbb C$ be a bounded pseudoconvex
+domain, write its coordinates as $(z,w)$, and suppose $D\subset\{|w|<R\}$.
+Let $Y=D\cap\{w=0\}\ne\varnothing$, and let $\psi$ be a real-valued
+continuous plurisubharmonic function on $D$. Every holomorphic function
+$f$ on $Y$ satisfying
+\[
+ \int_Y |f|^2e^{-\psi(z,0)}\,dV_m<\infty
+\]
+has a holomorphic extension $F$ to $D$ such that
+\[
+ \int_D|F|^2e^{-\psi}\,dV_{m+1}
+ \le4\pi R^2\int_Y|f|^2e^{-\psi(z,0)}\,dV_m.
+\]
+Both measures are Euclidean Lebesgue measures.
+\end{theorem}
+
+This is the hyperplane theorem of Ohsawa--Takegoshi. The nonsharp
+constant $4\pi$ for $R=1$ is obtained in Berndtsson's proof
+\cite[Theorem A and p.~1088]{Berndtsson1996}. The change of variable
+$w=R\zeta$ gives the displayed factor $R^2$. No boundary derivative
+estimate is part of this statement.
+
+\begin{lemma}[Elementary product comparison]
+Let $U\subset\mathbb C^m$ be a bounded domain, let
+$\Delta_R=\{w\in\mathbb C:|w|<R\}$, and let $\psi$ be a continuous
+real function on $U$. For every holomorphic $f$ of finite weighted
+$L^2$ norm, $Ef(z,w)=f(z)$ is the unique extension of minimal weighted
+$L^2$ norm to $U\times\Delta_R$, where the weight is $e^{-\psi(z)}$.
+Moreover,
+\[
+ \|Ef\|_{L^2(U\times\Delta_R,e^{-\psi})}^2
+ =\pi R^2\|f\|_{L^2(U,e^{-\psi})}^2.
+\]
+\end{lemma}
+
+\begin{proof}
+The equality follows from Fubini's theorem. For any holomorphic
+extension $G$, the disk submean inequality gives
+\[
+ \int_{\Delta_R}|G(z,w)|^2\,dA(w)
+ \ge\pi R^2|G(z,0)|^2.
+\]
+Multiplication by $e^{-\psi(z)}$ and integration prove minimality.
+To check the inequality and its equality case, expand a fiber function
+$g(w)=\sum_{k\ge0}a_kw^k$ and use angular orthogonality:
+\[
+ \int_{\Delta_R}|g(w)|^2\,dA(w)
+ =\pi\sum_{k\ge0}\frac{|a_k|^2R^{2k+2}}{k+1}
+ \ge\pi R^2|a_0|^2.
+\]
+Equality forces $a_k=0$ for every $k\ge1$. Tonelli's theorem justifies
+these statements even when a fiber integral is infinite. Equality
+almost everywhere in $z$, followed by continuity, proves uniqueness.
+\end{proof}
+
+This calculation requires neither pseudoconvexity nor positivity of
+$\psi$ and is not a new extension theorem. If $U$ is pseudoconvex and
+$\psi$ is plurisubharmonic, it also illustrates the preceding OT
+statement. It gives no gain of derivatives. For example, put
+\[
+ f_k(z)=\sqrt{\frac{k+1}{\pi}}z^k\quad\hbox{on }\Delta_1.
+\]
+Then $\|f_k\|_2=1$ and $\|f_k'\|_2^2=k(k+1)$. For every
+holomorphic extension $G_k$ to $\Delta_1\times\Delta_R$, applying
+the disk inequality to $\partial G_k/\partial z$ yields
+\[
+ \left\|\frac{\partial G_k}{\partial z}\right\|_2^2
+ \ge\pi R^2k(k+1).
+\]
+Thus no choice of these extensions has a uniform bound from the
+slice $L^2$ norm to the ambient $H^1$ norm. For data already in
+$H^s(U)$, integer $s\ge0$, the constant extension merely preserves
+the existing derivatives: with the usual sum of real weak derivative
+norms, $\|Ef\|_{H^s(U\times\Delta_R)}^2
+=\pi R^2\|f\|_{H^s(U)}^2$, by Fubini and the vanishing of the
+$w$ derivatives.
+
+Finally, the real boundary of a smooth domain is not the complex
+slice $Y$. A signed-distance variable is real and is not a
+holomorphic coordinate. The real transverse flow and the adjoint
+boundary conditions used for the Neumann problem therefore require
+their own estimates. The slice extension theorem supplies no such
+estimate here.
+
+
+\section{Scope of the accompanying formalization}\label{app:formalization}
+
+The related Lean~4 development is partial. Its target for the main
+statement is \texttt{DF.MainTarget.}\allowbreak\texttt{MainConjecture}, which is a proposition
+specifying the original unweighted Neumann inverse and its boundedness at
+every nonnegative real Sobolev order. No theorem inhabiting that proposition
+is supplied by the available source project.
+
+The most recent source additions concern the equivalence between the
+fixed-degree variational equation and the natural Neumann operator graph,
+and energy identities for the positive resolvent of the total Dolbeault
+Laplacian. These additions have not been compiled against the pinned
+dependencies. The recorded verification run stopped at the dependency
+preflight, before the project build, the recursive axiom audit, or the exact
+main-target check. Consequently this manuscript makes no claim that
+Theorem~\ref{main} has been formally verified. The analytic argument above
+and the status of the accompanying code are distinct matters.
+
+\begin{thebibliography}{99}
+\bibitem{Berndtsson1996}B. Berndtsson,
+\emph{The extension theorem of Ohsawa--Takegoshi and the theorem
+of Donnelly--Fefferman}, Annales de l'Institut Fourier
+\textbf{46} (1996), no.~4, 1083--1094.
+\url{https://doi.org/10.5802/aif.1541}.
+Full text: \url{https://www.numdam.org/article/AIF_1996__46_4_1083_0.pdf}.
+
+\bibitem{BruningLesch1992}J. Br\"uning and M. Lesch,
+\emph{Hilbert complexes}, Journal of Functional Analysis
+\textbf{108} (1992), no.~1, 88--132.
+\url{https://doi.org/10.1016/0022-1236(92)90147-B}.
+
+\bibitem{CelikStraube2009}M. \c{C}elik and E. J. Straube,
+\emph{Observations regarding compactness in the
+$\bar\partial$-Neumann problem}, Complex Variables and Elliptic Equations
+\textbf{54} (2009), nos.~3--4, 173--186.
+\url{https://doi.org/10.1080/17476930902759478}.
+Author version: \url{https://arxiv.org/abs/0806.3783}.
+
+\bibitem{DF1977}K. Diederich and J. E. Forn{\ae}ss,
+\emph{Pseudoconvex domains: bounded strictly plurisubharmonic exhaustion functions},
+Inventiones Mathematicae \textbf{39} (1977), no.~2, 129--141.
+\url{https://doi.org/10.1007/BF01390105}.
+\url{https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0039/LOG_0011.pdf}.
+
+\bibitem{FK1972}G. B. Folland and J. J. Kohn, \emph{The Neumann Problem for the Cauchy--Riemann
+Complex}, Annals of Mathematics Studies, no.~75, Princeton University Press,
+Princeton, 1972.
+\url{https://press.princeton.edu/books/paperback/9780691081205/the-neumann-problem-for-the-cauchy-riemann-complex}.
+
+\bibitem{Friedrichs1944}K. O. Friedrichs, \emph{The identity of weak and strong extensions of differential
+operators}, Transactions of the American Mathematical Society \textbf{55}
+(1944), 132--151.
+\url{https://doi.org/10.1090/S0002-9947-1944-0009701-0}.
+
+\bibitem{Harrington2011}P. S. Harrington, \emph{Global regularity for the $\bar\partial$-Neumann operator
+and bounded plurisubharmonic exhaustion functions},
+Advances in Mathematics \textbf{228} (2011), 2522--2551.
+\url{https://doi.org/10.1016/j.aim.2011.07.008}.
+Author preprint: \url{https://www.esi.ac.at/preprints/esi2223.pdf}.
+
+\bibitem{HarringtonLiu2020}P. S. Harrington and B. Liu,
+\emph{The $\bar\partial$-Neumann operator with Sobolev estimates
+up to a finite order}, Communications in Partial Differential Equations
+\textbf{45} (2020), no.~10, 1435--1450.
+\url{https://doi.org/10.1080/03605302.2020.1774899}.
+Earlier author version under the title \emph{The $\bar\partial$-Neumann
+operator with the Sobolev norm of integer orders}:
+\url{https://arxiv.org/abs/1905.04238}.
+
+\bibitem{Hormander1965}L. H\"ormander, \emph{$L^2$ estimates and existence theorems for the
+$\bar\partial$ operator}, Acta Mathematica \textbf{113} (1965), 89--152.
+\url{https://doi.org/10.1007/BF02391775}.
+
+\bibitem{HormanderBook}L. H\"ormander, \emph{An Introduction to Complex Analysis in Several Variables},
+third revised edition, North-Holland Mathematical Library, vol.~7,
+North-Holland, Amsterdam, 1990.
+Electronic version: \url{https://www.math.ens.psl.eu/~benoist/refs/Hormander.pdf}.
+
+\bibitem{Liu2019}B. Liu, \emph{The Diederich--Forn{\ae}ss index I: For domains of non-trivial index},
+Advances in Mathematics \textbf{353} (2019), 776--801.
+\url{https://doi.org/10.1016/j.aim.2018.11.011}.
+Author version: \url{https://arxiv.org/abs/1701.00293}.
+
+\bibitem{LiuStraube}B. Liu and E. J. Straube,
+\emph{Diederich--Forn{\ae}ss index and global regularity
+in the $\bar\partial$-Neumann problem: domains with comparable Levi eigenvalues},
+Transactions of the American Mathematical Society \textbf{378} (2025),
+no.~8, 5403--5421.
+Author manuscript: \url{https://arxiv.org/abs/2207.14197v5}.
+
+\bibitem{McNeal2002}J. D. McNeal,
+\emph{A sufficient condition for compactness of the
+$\bar\partial$-Neumann operator}, Journal of Functional Analysis
+\textbf{195} (2002), no.~1, 190--205.
+
+\bibitem{OT1987}T. Ohsawa and K. Takegoshi,
+\emph{On the extension of $L^2$ holomorphic functions},
+Mathematische Zeitschrift \textbf{195} (1987), 197--204.
+\url{https://doi.org/10.1007/BF01166457}.
+
+\bibitem{Straube2008}E. J. Straube, \emph{A sufficient condition for global regularity of the
+$\bar\partial$-Neumann operator}, Advances in Mathematics \textbf{217} (2008),
+1072--1095. \url{https://doi.org/10.1016/j.aim.2007.08.003}.
+Author version: \url{https://arxiv.org/abs/math/0510354}.
+
+\bibitem{Straube2010}E. J. Straube,
+\emph{Lectures on the $L^2$-Sobolev Theory of the
+$\bar\partial$-Neumann Problem}, ESI Lectures in Mathematics and Physics,
+European Mathematical Society Publishing House, Z\"urich, 2010.
+\url{https://doi.org/10.4171/076}.
+
+\bibitem{Straube2025}E. J. Straube,
+\emph{Sobolev regularity of the Bergman and Szeg\H{o} projections
+in terms of $\bar\partial\oplus\bar\partial^*$ and
+$\bar\partial_b\oplus\bar\partial_b^*$}, Proceedings of the
+American Mathematical Society \textbf{153} (2025), no.~4, 1669--1673.
+Author version: \url{https://arxiv.org/abs/2410.09996}.
+
+\bibitem{Yum2021}J. Yum, \emph{CR-invariance of the Steinness index},
+Mathematische Zeitschrift \textbf{297} (2021), 1043--1056.
+\url{https://doi.org/10.1007/s00209-020-02545-1}.
+
+\end{thebibliography}
+
+\end{document}

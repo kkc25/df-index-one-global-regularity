@@ -1,0 +1,49 @@
+{
+  "revision": "I",
+  "date": "2026-12-09",
+  "manuscripts": [
+    {
+      "name": "old_method",
+      "source_sha256": "2980e2e42bd0342cfb4b703402da237cffd106cbacef4cef63091edc2da2276f",
+      "passes": [
+        {
+          "pass": 1,
+          "exit_code": 0
+        },
+        {
+          "pass": 2,
+          "exit_code": 0
+        }
+      ],
+      "success": true,
+      "undefined_references": false,
+      "overfull_boxes": [],
+      "rerun_requested": false,
+      "pdf_sha256": "ee799b3d8d09fb96871e0e2995ac6e37a44f82d2012ec27bdb8d1342c62e370f",
+      "pages": 30
+    },
+    {
+      "name": "l2_method",
+      "source_sha256": "989ae63ff2742b0d52a58d0976356e8bd1628d344fbf0b4f0018b31099be2fdc",
+      "passes": [
+        {
+          "pass": 1,
+          "exit_code": 0
+        },
+        {
+          "pass": 2,
+          "exit_code": 0
+        }
+      ],
+      "success": true,
+      "undefined_references": false,
+      "overfull_boxes": [],
+      "rerun_requested": false,
+      "pdf_sha256": "9505753ef276df4969b42f7bb1b1f1004663be7d4050289a8aaf2f6afdc54b62",
+      "pages": 33
+    }
+  ],
+  "success": true,
+  "lean_main_theorem_verified": false,
+  "scope": "LaTeX compilation and reference resolution only."
+}
